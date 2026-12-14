@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { portfolio } from "@/data/portfolio";
 import { getAllBlogPosts } from "@/lib/blog";
-import { getAbsoluteUrl } from "@/lib/site";
+import { getAbsoluteUrl, getSiteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -17,7 +17,7 @@ function esc(value: string): string {
 export function GET() {
   const posts = getAllBlogPosts();
 
-  const homeUrl = getAbsoluteUrl("/");
+  const homeUrl = getSiteUrl();
   const ogImg = getAbsoluteUrl("/opengraph-image");
   const portraitImg = getAbsoluteUrl(portfolio.avatarPath);
   const legacyPortraitImg = getAbsoluteUrl("/meet-shah-profile.png");
@@ -28,7 +28,6 @@ export function GET() {
     <loc>${esc(getAbsoluteUrl(`/blog/${post.slug}`))}</loc>
     <image:image>
       <image:loc>${esc(ogImg)}</image:loc>
-      <image:title>${esc(post.title)}</image:title>
     </image:image>
   </url>`
     )
@@ -41,22 +40,18 @@ export function GET() {
     <loc>${esc(homeUrl)}</loc>
     <image:image>
       <image:loc>${esc(portraitImg)}</image:loc>
-      <image:title>${esc(`${portfolio.name} — ${portfolio.roleLine}`)}</image:title>
     </image:image>
     <image:image>
       <image:loc>${esc(ogImg)}</image:loc>
-      <image:title>${esc(portfolio.seo.title)}</image:title>
     </image:image>
     <image:image>
       <image:loc>${esc(legacyPortraitImg)}</image:loc>
-      <image:title>${esc(`${portfolio.name} Profile`)}</image:title>
     </image:image>
   </url>
   <url>
     <loc>${esc(getAbsoluteUrl("/authors/meet-shah"))}</loc>
     <image:image>
       <image:loc>${esc(portraitImg)}</image:loc>
-      <image:title>${esc(portfolio.fullName)}</image:title>
     </image:image>
   </url>
 ${postEntries}
@@ -65,8 +60,8 @@ ${postEntries}
   return new NextResponse(xml, {
     status: 200,
     headers: {
-      "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=86400",
+      "Content-Type": "application/xml",
+      "Cache-Control": "public, max-age=0, must-revalidate",
     },
   });
 }
