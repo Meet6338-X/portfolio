@@ -86,7 +86,7 @@ export const portfolio = {
   status: "Building",
   locations: "Pune / Remote",
   availability: "Open to Summer SWE, AI & Technical Ops Roles",
-  roleLine: "AI Developer, Full-Stack Engineer & Technical Operations Builder",
+  roleLine: "AI Engineer, Full-Stack Software & Technical Operations Builder",
   email: "shahmeet644@gmail.com",
   phone: "+91 8080037798",
   locationFull: "Pune, Maharashtra, India",
@@ -95,7 +95,7 @@ export const portfolio = {
   calendlyUrl: "https://calendly.com/meet6338/15-min-meeting",
   avatarPath: "/pfpimage.jpg",
 
-  bio: "AI Developer and Full-Stack Engineer studying B.Tech IT at VIT Pune (**9.29 CGPA**), building LLM verification pipelines, multi-agent harnesses, Flutter/Firebase apps, and AI-automated business operations. Won **1st prize out of 450+ entries** at a state-level logistics competition and **2nd place** at VIT Pune's Hackspiration hackathon.",
+  bio: "AI Engineer and Full-Stack Software Engineer studying B.Tech IT at VIT Pune (**9.29 CGPA**), building LLM verification pipelines, multi-agent harnesses, Flutter/Firebase apps, and AI-automated business operations. Won **1st prize out of 450+ entries** at a state-level logistics competition and **2nd place** at VIT Pune's Hackspiration hackathon.",
 
   links: {
     website: { label: "meet.is-a.dev", href: "https://meet.is-a.dev" },
@@ -568,7 +568,7 @@ export const portfolio = {
   seo: {
     title: "Meet Shah — AI Engineer & Full-Stack Software Engineer",
     description:
-      "Meet Shah — AI Engineer & Full-Stack Developer (VIT Pune, 9.29 CGPA). Builder of Zoolibots, FinVerify, DRISHYA & OmniRoute contributor. Open for roles.",
+      "Meet Shah — AI Engineer & Full-Stack Software Engineer (VIT Pune, 9.29 CGPA). Builder of Zoolibots, FinVerify, DRISHYA & OmniRoute contributor. Open to SWE.",
     keywords: [
       "Meet Shah",
       "Meet Shah AI",
@@ -576,7 +576,7 @@ export const portfolio = {
       "Meet Vidyut Shah",
       "Meet6338-X",
       "meet.is-a.dev",
-      "AI Developer Pune",
+      "AI Engineer Pune",
       "Software Engineer Pune",
       "Technical Operations AI Automation",
       "Full Stack Engineer ML Developer",

@@ -10,7 +10,7 @@ import { getAbsoluteUrl, getSiteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Meet Shah — Author & Engineer",
   description:
-    "Author profile, technical credentials, and system design publications by Meet Shah (AI Developer & Full-Stack Engineer, VIT Pune).",
+    "Author profile, technical credentials, and system design publications by Meet Shah (AI Engineer & Full-Stack Software Engineer, VIT Pune).",
   alternates: {
     canonical: getAbsoluteUrl("/authors/meet-shah"),
   },

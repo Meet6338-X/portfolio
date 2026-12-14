@@ -8,7 +8,7 @@ import { getAbsoluteUrl, getSiteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About & Credentials",
   description:
-    "Background, engineering philosophy, VIT Pune B.Tech IT (9.29 CGPA), work history, and 9 industry certifications of AI & full-stack developer Meet Shah.",
+    "Background, engineering philosophy, VIT Pune B.Tech IT (9.29 CGPA), work history, and 9 industry certifications of AI & full-stack engineer Meet Shah.",
   alternates: {
     canonical: getAbsoluteUrl("/about"),
   },
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Who is Meet Shah as an AI Engineer?",
-    a: "Meet Shah is an AI Engineer and Full-Stack Developer at VIT Pune (B.Tech IT, 9.29 CGPA) focused on deterministic LLM verification (FinVerify), multi-agent orchestration (MeetKit AI, VendOps), MCP AI workflows (Zoolibots), and open-source AI gateway routing (OmniRoute).",
+    a: "Meet Shah is an AI Engineer and Full-Stack Software Engineer at VIT Pune (B.Tech IT, 9.29 CGPA) focused on deterministic LLM verification (FinVerify), multi-agent orchestration (MeetKit AI, VendOps), MCP AI workflows (Zoolibots), and open-source AI gateway routing (OmniRoute).",
   },
   {
     q: "What roles is Meet Shah currently looking for?",
