@@ -730,6 +730,10 @@ export default async function HomePage() {
                 contact
               </Link>
               <span aria-hidden="true">·</span>
+              <Link href="/tools/capacity-calculator" className="muted-link">
+                calculator
+              </Link>
+              <span aria-hidden="true">·</span>
               <a
                 href={portfolio.calendlyUrl}
                 target="_blank"

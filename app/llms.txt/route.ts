@@ -23,6 +23,7 @@ export function GET() {
     `- [Blog & System Design](${getAbsoluteUrl("/blog")}): Distributed system design essays and build logs.`,
     `- [RSS Feed](${getAbsoluteUrl("/rss.xml")}): XML feed for blog posts.`,
     `- [Knowledge Graph](${getAbsoluteUrl("/graph")}): System and business domain topology.`,
+    `- [System Design Capacity Calculator](${getAbsoluteUrl("/tools/capacity-calculator")}): Free interactive QPS, storage, bandwidth, and cache sizing tool.`,
     "",
     "## Blog Posts (Raw Markdown)",
     ...posts.map(

@@ -24,6 +24,7 @@ async function main() {
           `${siteUrl}/authors/meet-shah`,
           `${siteUrl}/contact`,
           `${siteUrl}/graph`,
+          `${siteUrl}/tools/capacity-calculator`,
           `${siteUrl}/rss.xml`,
           `${siteUrl}/llms.txt`,
           `${siteUrl}/llms-full.txt`,

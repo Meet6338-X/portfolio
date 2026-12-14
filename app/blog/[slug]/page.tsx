@@ -255,6 +255,10 @@ export default async function BlogPostDetailPage({
               <Link href="/graph" className="editorial-link">
                 knowledge graph
               </Link>
+              ,{" "}
+              <Link href="/tools/capacity-calculator" className="editorial-link">
+                capacity calculator
+              </Link>
               , or{" "}
               <Link href="/contact" className="editorial-link">
                 get in touch
