@@ -566,11 +566,13 @@ export const portfolio = {
   },
 
   seo: {
-    title: "AI & Full-Stack Software Engineer — Meet Shah",
+    title: "Meet Shah — AI Engineer & Full-Stack Software Engineer",
     description:
-      "Meet Shah, AI & Full-Stack Engineer (VIT Pune, 9.29 CGPA). Builder of Zoolibots, FinVerify, DRISHYA & OmniRoute contributor. Open for SWE & AI roles.",
+      "Meet Shah — AI Engineer & Full-Stack Developer (VIT Pune, 9.29 CGPA). Builder of Zoolibots, FinVerify, DRISHYA & OmniRoute contributor. Open for roles.",
     keywords: [
       "Meet Shah",
+      "Meet Shah AI",
+      "Meet Shah AI Engineer",
       "Meet Vidyut Shah",
       "Meet6338-X",
       "meet.is-a.dev",

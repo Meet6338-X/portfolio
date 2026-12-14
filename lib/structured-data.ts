@@ -19,7 +19,12 @@ export function buildHomeStructuredData() {
         "@type": "Person",
         "@id": `${siteUrl}/#person`,
         name: portfolio.name,
-        alternateName: [portfolio.fullName, portfolio.handle],
+        alternateName: [
+          portfolio.fullName,
+          portfolio.handle,
+          "Meet Shah AI",
+          "Meet Shah AI Engineer",
+        ],
         url: siteUrl,
         image: imageUrl,
         jobTitle: portfolio.roleLine,

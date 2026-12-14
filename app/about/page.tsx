@@ -31,6 +31,10 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
+    q: "Who is Meet Shah as an AI Engineer?",
+    a: "Meet Shah is an AI Engineer and Full-Stack Developer at VIT Pune (B.Tech IT, 9.29 CGPA) focused on deterministic LLM verification (FinVerify), multi-agent orchestration (MeetKit AI, VendOps), MCP AI workflows (Zoolibots), and open-source AI gateway routing (OmniRoute).",
+  },
+  {
     q: "What roles is Meet Shah currently looking for?",
     a: "Meet is open to summer internships and early-career engineering roles in AI/LLM systems, backend and full-stack software engineering, data intelligence, and technical operations—on-site or hybrid in Pune, or remote.",
   },
