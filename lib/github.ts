@@ -1,155 +1,92 @@
-export interface GitHubRepo {
-  id: number;
-  name: string;
-  full_name: string;
-  description: string | null;
-  html_url: string;
-  homepage: string | null;
-  stargazers_count: number;
-  forks_count: number;
-  language: string | null;
-  topics: string[];
-  updated_at: string;
-  fork: boolean;
-  archived: boolean;
-}
+import contributionsFallback from "@/data/contributions.json";
+import type { ContributionDay, ContributionsSummary } from "@/data/portfolio";
 
-export interface GitHubUser {
-  login: string;
-  name: string;
-  bio: string | null;
-  public_repos: number;
-  followers: number;
-  following: number;
-  avatar_url: string;
-}
+const GITHUB_USERNAME = "Meet6338-X";
 
-// Fetch pinned repos via GitHub GraphQL API (requires token for pinned)
-// Falls back to top starred repos for public access
-export async function fetchGitHubRepos(username: string): Promise<GitHubRepo[]> {
-  if (!username) return [];
+export function parseGitHubContributionsHtml(
+  html: string
+): ContributionsSummary | null {
+  const header = html.match(
+    /([0-9,]+)\s+contributions\s+in\s+the\s+last\s+year/i
+  );
 
-  const headers: Record<string, string> = {
-    'Accept': 'application/vnd.github.v3+json',
-    'User-Agent': 'portfolio-app',
-  };
-
-  if (process.env.GITHUB_TOKEN) {
-    headers['Authorization'] = `Bearer ${process.env.GITHUB_TOKEN}`;
+  const tipMap = new Map<string, number>();
+  for (const m of html.matchAll(
+    /<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]+)<\/tool-tip>/g
+  )) {
+    const id = m[1];
+    const text = m[2].trim();
+    const numMatch = text.match(/^(\d+)\s+contribution/i);
+    tipMap.set(id, numMatch ? Number(numMatch[1]) : 0);
   }
 
-  try {
-    // Try to get pinned repos via GraphQL (requires token)
-    if (process.env.GITHUB_TOKEN) {
-      const pinnedRepos = await fetchPinnedRepos(username, process.env.GITHUB_TOKEN);
-      if (pinnedRepos.length > 0) return pinnedRepos;
-    }
+  const days: ContributionDay[] = [];
+  for (const m of html.matchAll(
+    /<td\b([^>]*data-date="(\d{4}-\d{2}-\d{2})"[^>]*)>/g
+  )) {
+    const attrs = m[1];
+    const date = m[2];
+    const levelMatch = attrs.match(/data-level="(\d)"/);
+    const idMatch = attrs.match(/id="([^"]+)"/);
+    const level = levelMatch ? Number(levelMatch[1]) : 0;
+    const count = idMatch ? (tipMap.get(idMatch[1]) ?? 0) : 0;
+    days.push({ date, level, count });
+  }
 
-    // Fallback: top starred public repos
+  if (days.length < 300) return null;
+
+  days.sort((a, b) => a.date.localeCompare(b.date));
+
+  let activeDays = 0;
+  let currentStreak = 0;
+  let longestStreak = 0;
+  let sumCount = 0;
+
+  for (const d of days) {
+    sumCount += d.count;
+    if (d.count > 0 || d.level > 0) {
+      activeDays++;
+      currentStreak++;
+      if (currentStreak > longestStreak) longestStreak = currentStreak;
+    } else {
+      currentStreak = 0;
+    }
+  }
+
+  return {
+    totalContributions: header
+      ? Number(header[1].replace(/,/g, ""))
+      : sumCount,
+    activeDays,
+    longestStreak,
+    firstDate: days[0].date,
+    lastDate: days[days.length - 1].date,
+    days,
+  };
+}
+
+export async function getGitHubContributions(
+  username = GITHUB_USERNAME
+): Promise<ContributionsSummary> {
+  const fallback = contributionsFallback as ContributionsSummary;
+
+  try {
     const res = await fetch(
-      `https://api.github.com/users/${username}/repos?sort=stars&direction=desc&per_page=6&type=public`,
-      { headers, next: { revalidate: 3600 } }
+      `https://github.com/users/${username}/contributions`,
+      {
+        headers: {
+          "User-Agent": "meet-shah-portfolio",
+          Accept: "text/html",
+        },
+        next: { revalidate: 3600 },
+        signal: AbortSignal.timeout(4000),
+      }
     );
 
-    if (!res.ok) throw new Error(`GitHub API error: ${res.status}`);
-    const repos: GitHubRepo[] = await res.json();
-    return repos.filter(r => !r.fork && !r.archived).slice(0, 6);
-  } catch (err) {
-    console.error('GitHub fetch error:', err);
-    return [];
-  }
-}
-
-async function fetchPinnedRepos(username: string, token: string): Promise<GitHubRepo[]> {
-  const query = `
-    query {
-      user(login: "${username}") {
-        pinnedItems(first: 6, types: REPOSITORY) {
-          nodes {
-            ... on Repository {
-              name
-              description
-              url
-              homepageUrl
-              stargazerCount
-              forkCount
-              primaryLanguage { name }
-              repositoryTopics(first: 10) {
-                nodes { topic { name } }
-              }
-              updatedAt
-            }
-          }
-        }
-      }
-    }
-  `;
-
-  const res = await fetch('https://api.github.com/graphql', {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${token}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ query }),
-    next: { revalidate: 3600 },
-  });
-
-  if (!res.ok) return [];
-  const data = await res.json();
-  const nodes = data?.data?.user?.pinnedItems?.nodes || [];
-
-  return nodes.map((repo: any) => ({
-    id: repo.name,
-    name: repo.name,
-    full_name: `${username}/${repo.name}`,
-    description: repo.description,
-    html_url: repo.url,
-    homepage: repo.homepageUrl,
-    stargazers_count: repo.stargazerCount,
-    forks_count: repo.forkCount,
-    language: repo.primaryLanguage?.name || null,
-    topics: repo.repositoryTopics?.nodes?.map((n: any) => n.topic.name) || [],
-    updated_at: repo.updatedAt,
-    fork: false,
-    archived: false,
-  }));
-}
-
-export async function fetchGitHubUser(username: string): Promise<GitHubUser | null> {
-  if (!username) return null;
-  try {
-    const headers: Record<string, string> = {
-      'Accept': 'application/vnd.github.v3+json',
-      'User-Agent': 'portfolio-app',
-    };
-    if (process.env.GITHUB_TOKEN) {
-      headers['Authorization'] = `Bearer ${process.env.GITHUB_TOKEN}`;
-    }
-    const res = await fetch(`https://api.github.com/users/${username}`, {
-      headers,
-      next: { revalidate: 3600 },
-    });
-    if (!res.ok) return null;
-    return res.json();
+    if (!res.ok) return fallback;
+    const html = await res.text();
+    return parseGitHubContributionsHtml(html) ?? fallback;
   } catch {
-    return null;
+    return fallback;
   }
-}
-
-export function repoToProject(repo: GitHubRepo) {
-  return {
-    id: `github-${repo.name}`,
-    title: repo.name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
-    description: repo.description || 'No description provided.',
-    longDescription: repo.description || '',
-    image: `https://opengraph.githubassets.com/1/${repo.full_name}`,
-    tags: [repo.language, ...repo.topics.slice(0, 4)].filter(Boolean) as string[],
-    github: repo.html_url,
-    demo: repo.homepage || '',
-    featured: false,
-    year: new Date(repo.updated_at).getFullYear(),
-    metrics: `⭐ ${repo.stargazers_count} · 🍴 ${repo.forks_count}`,
-    fromGitHub: true,
-  };
 }
