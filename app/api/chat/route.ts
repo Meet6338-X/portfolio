@@ -1,93 +1,118 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { portfolioConfig } from '@/config/portfolio.config';
-import { buildSystemPrompt } from '@/lib/utils';
+import { NextRequest, NextResponse } from "next/server";
+import {
+  buildLocalPitchReply,
+  buildRecruiterSystemPrompt,
+  detectVisitorRole,
+  type ChatTurn,
+  type VisitorRole,
+} from "@/lib/chat-engine";
+import { portfolio } from "@/data/portfolio";
+import { getSiteUrl } from "@/lib/site";
 
-export const runtime = 'edge';
+const OPENROUTER_MODELS = [
+  "google/gemma-3-27b-it:free",
+  "nvidia/nemotron-3-nano-30b-a3b:free",
+  "meta-llama/llama-3.1-8b-instruct:free",
+];
 
 export async function POST(req: NextRequest) {
   try {
-    const { messages, visitorType } = await req.json();
+    const body = (await req.json()) as {
+      messages?: ChatTurn[];
+      visitorRole?: VisitorRole;
+    };
 
-    if (!messages || !Array.isArray(messages)) {
-      return NextResponse.json({ error: 'Invalid messages' }, { status: 400 });
+    const messages = Array.isArray(body.messages) ? body.messages : [];
+    const cleanMessages = messages
+      .filter(
+        (m): m is ChatTurn =>
+          (m.role === "user" || m.role === "assistant") &&
+          typeof m.content === "string" &&
+          m.content.trim().length > 0
+      )
+      .slice(-10);
+
+    if (cleanMessages.length === 0) {
+      return NextResponse.json(
+        { error: "At least one message is required." },
+        { status: 400 }
+      );
     }
 
-    const apiKey = process.env.OPENROUTER_API_KEY;
+    const combinedUserText = cleanMessages
+      .filter((m) => m.role === "user")
+      .map((m) => m.content)
+      .join(" ");
+
+    const detectedRole = detectVisitorRole(combinedUserText, body.visitorRole);
+    const lastUserMessage =
+      cleanMessages.filter((m) => m.role === "user").at(-1)?.content ?? "";
+
+    const apiKey = process.env.OPENROUTER_API_KEY?.trim();
     if (!apiKey) {
-      return NextResponse.json({ error: 'API key not configured' }, { status: 500 });
+      return NextResponse.json({
+        message: buildLocalPitchReply(
+          lastUserMessage,
+          detectedRole,
+          cleanMessages
+        ),
+        detectedRole,
+        mode: "instant",
+      });
     }
 
-    const systemPrompt = buildSystemPrompt(portfolioConfig, visitorType);
-    const { aiChat } = portfolioConfig;
+    const systemPrompt = buildRecruiterSystemPrompt(detectedRole);
 
-    // Try primary model first, fall back to secondary
-    const models = [aiChat.model, aiChat.fallbackModel, 'meta-llama/llama-3.1-8b-instruct:free'];
-
-    let lastError: string = '';
-    for (const model of models) {
+    for (const model of OPENROUTER_MODELS) {
       try {
-        const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-          method: 'POST',
+        const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+          method: "POST",
           headers: {
-            'Authorization': `Bearer ${apiKey}`,
-            'Content-Type': 'application/json',
-            'HTTP-Referer': process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
-            'X-Title': `${portfolioConfig.name} Portfolio`,
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+            "HTTP-Referer": getSiteUrl(),
+            "X-Title": `${portfolio.name} Portfolio`,
           },
           body: JSON.stringify({
             model,
-            messages: [
-              { role: 'system', content: systemPrompt },
-              ...messages.slice(-10), // keep last 10 messages for context window
-            ],
-            max_tokens: 1024,
-            temperature: 0.75,
-            stream: false,
+            messages: [{ role: "system", content: systemPrompt }, ...cleanMessages],
+            max_tokens: 600,
+            temperature: 0.55,
           }),
+          signal: AbortSignal.timeout(12000),
         });
 
-        if (!response.ok) {
-          const err = await response.text();
-          lastError = err;
-          continue; // try next model
+        if (!res.ok) continue;
+        const data = (await res.json()) as {
+          choices?: Array<{ message?: { content?: string } }>;
+        };
+        const content = data.choices?.[0]?.message?.content?.trim();
+        if (content) {
+          return NextResponse.json({
+            message: content,
+            detectedRole,
+            model,
+            mode: "llm",
+          });
         }
-
-        const data = await response.json();
-        const content = data.choices?.[0]?.message?.content;
-
-        if (!content) {
-          lastError = 'Empty response from model';
-          continue;
-        }
-
-        // Detect visitor type from conversation if not already set
-        let detectedVisitorType = visitorType;
-        if (!visitorType) {
-          const lowerMessages = messages.map((m: any) => m.content?.toLowerCase() || '').join(' ');
-          if (/recruiter|hiring|position|role|opportunity|hr|talent/i.test(lowerMessages)) {
-            detectedVisitorType = 'recruiter';
-          } else if (/developer|engineer|code|tech|stack|api|framework|architecture/i.test(lowerMessages)) {
-            detectedVisitorType = 'developer';
-          }
-        }
-
-        return NextResponse.json({
-          message: content,
-          model,
-          detectedVisitorType,
-        });
-      } catch (modelErr) {
-        lastError = String(modelErr);
+      } catch {
         continue;
       }
     }
 
+    return NextResponse.json({
+      message: buildLocalPitchReply(
+        lastUserMessage,
+        detectedRole,
+        cleanMessages
+      ),
+      detectedRole,
+      mode: "fallback",
+    });
+  } catch {
     return NextResponse.json(
-      { error: `All models failed. Last error: ${lastError}` },
-      { status: 503 }
+      { error: "Unable to process chat request." },
+      { status: 500 }
     );
-  } catch (err) {
-    console.error('Chat API error:', err);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

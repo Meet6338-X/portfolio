@@ -1,25 +1,72 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  compress: true,
+  htmlLimitedBots: /.*/,
   images: {
-    remotePatterns: [
-      { protocol: 'https', hostname: 'avatars.githubusercontent.com' },
-      { protocol: 'https', hostname: 'raw.githubusercontent.com' },
-      { protocol: 'https', hostname: 'github.com' },
-      { protocol: 'https', hostname: 'opengraph.githubassets.com' },
-      { protocol: 'https', hostname: 'images.unsplash.com' },
-      { protocol: 'https', hostname: '**.vercel.app' },
-    ],
+    formats: ["image/avif", "image/webp"],
   },
-  async headers() {
+  async redirects() {
     return [
       {
-        source: '/api/:path*',
+        source: "/notes",
+        destination: "/blog",
+        permanent: true,
+      },
+      {
+        source: "/notes/:slug",
+        destination: "/blog/:slug",
+        permanent: true,
+      },
+    ];
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/blog/:slug.md",
+        destination: "/blog/:slug/md",
+      },
+    ];
+  },
+  async headers() {
+    const isPreview = process.env.VERCEL_ENV === "preview";
+    return [
+      {
+        source: "/(.*)",
         headers: [
-          { key: 'Access-Control-Allow-Origin', value: '*' },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+          ...(isPreview
+            ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+            : []),
+        ],
+      },
+      {
+        source: "/pfpimage.jpg",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/meet-shah-profile.png",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
         ],
       },
     ];
   },
 };
 
-module.exports = nextConfig;
+export default nextConfig;

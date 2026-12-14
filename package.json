@@ -1,39 +1,31 @@
 {
-  "name": "developer-portfolio",
-  "version": "1.0.0",
+  "name": "meet-shah-portfolio",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "indexnow:submit": "node scripts/indexnow-submit.mjs"
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "indexnow:submit": "bun scripts/indexnow-submit.mjs"
   },
   "dependencies": {
-    "next": "14.2.10",
-    "react": "^18",
-    "react-dom": "^18",
-    "framer-motion": "^11.3.21",
-    "lucide-react": "^0.408.0",
-    "react-icons": "^5.2.1",
-    "react-intersection-observer": "^9.13.0",
-    "react-type-animation": "^3.2.0",
-    "react-countup": "^6.5.3",
-    "gray-matter": "^4.0.3",
-    "remark": "^15.0.1",
-    "remark-html": "^16.0.1",
-    "clsx": "^2.1.1",
-    "tailwind-merge": "^2.4.0"
+    "mermaid": "^12.4.1",
+    "next": "^15.3.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "typescript": "^5",
-    "tailwindcss": "^3.4.1",
-    "autoprefixer": "^10.0.1",
-    "postcss": "^8",
-    "eslint": "^8",
-    "eslint-config-next": "14.2.10"
+    "@tailwindcss/postcss": "^4.1.8",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "eslint": "^9.27.0",
+    "eslint-config-next": "^15.3.3",
+    "tailwindcss": "^4.1.8",
+    "typescript": "^5.8.3"
   }
 }
