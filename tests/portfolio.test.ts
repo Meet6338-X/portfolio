@@ -19,10 +19,9 @@ test("contributions summary matches daily entries", () => {
   expect(contributions.days.length).toBeGreaterThanOrEqual(365);
 });
 
-test("work history includes all four experiences and operating domains", () => {
+test("work history includes all three experiences and operating domains", () => {
   const companies = portfolio.work.map((w) => w.company);
   expect(companies).toEqual([
-    "Kodacy",
     "SHINDE ROADLINES PRIVATE LIMITED",
     "TechGigs LLP",
     "Vijayratna Enterprises",

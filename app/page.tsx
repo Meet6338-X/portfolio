@@ -11,6 +11,11 @@ import {
   MailIcon,
   XIcon,
 } from "@/components/EditorialIcons";
+import { FactoryLine } from "@/components/FactoryLine";
+import { CursorCrosshair } from "@/components/CursorCrosshair";
+import { TrackingCard } from "@/components/TrackingCard";
+import { TrackingRail } from "@/components/TrackingRail";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { HeroDrawer } from "@/components/HeroDrawer";
 import { HighlightText } from "@/components/HighlightText";
 import { PortfolioShell } from "@/components/PortfolioShell";
@@ -21,6 +26,20 @@ import { renderPortfolioMarkdown } from "@/lib/markdown";
 import { getAbsoluteUrl } from "@/lib/site";
 
 export const revalidate = 3600;
+
+const FEATURED_PROJECTS = [
+  "finverify",
+  "zoolibots",
+  "nitivayu",
+  "integrated-parcel-transportation",
+  "meetkit-ai",
+];
+
+const FEATURED_POSTS = [
+  "designing-temporal-durable-execution",
+  "designing-google-search",
+  "designing-proximity-search-geospatial",
+];
 
 export const metadata: Metadata = {
   alternates: {
@@ -82,13 +101,106 @@ export default async function HomePage() {
   const [contributions, markdown, blogPosts] = await Promise.all([
     getGitHubContributions(portfolio.handle),
     Promise.resolve(renderPortfolioMarkdown()),
-    Promise.resolve(getAllBlogPosts()),
+    Promise.resolve(
+      getAllBlogPosts().filter((p) => FEATURED_POSTS.includes(p.slug)),
+    ),
   ]);
+  const featuredProjects = FEATURED_PROJECTS.map((id) =>
+    portfolio.projects.find((p) => p.id === id),
+  ).filter((p): p is (typeof portfolio.projects)[number] => Boolean(p));
+  const moreProjects = portfolio.projects.filter(
+    (p) => !FEATURED_PROJECTS.includes(p.id),
+  );
+  const renderProject = (proj: (typeof portfolio.projects)[number]) => (
+    <article key={proj.id} className="ledger-row">
+                <div
+                  className="font-mono-meta text-[12.5px]"
+                  style={{ color: "var(--text-muted)" }}
+                >
+                  {proj.leftLabel}
+                </div>
+
+                <div>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                    <h3
+                      className="m-0 text-[16px] font-medium"
+                      style={{ color: "var(--text-primary)" }}
+                    >
+                      {proj.name}
+                    </h3>
+                    {proj.repoUrl && (
+                      <a
+                        href={proj.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono-meta muted-link text-[12px]"
+                      >
+                        GitHub ↗
+                      </a>
+                    )}
+                  </div>
+
+                  {proj.subtitle && (
+                    <div
+                      className="font-mono-meta mt-0.5 text-[12px]"
+                      style={{ color: "var(--text-muted)" }}
+                    >
+                      {proj.subtitle}
+                    </div>
+                  )}
+
+                  {proj.highlight && (
+                    <div className="mt-1.5">
+                      <span className="ledger-pill font-mono-meta inline-block rounded-[2px] px-2 py-[1px] text-[11px]">
+                        {proj.highlight}
+                      </span>
+                    </div>
+                  )}
+
+                  <p
+                    className="mt-2 mb-2.5 text-[15px] leading-[1.6]"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    <HighlightText text={proj.summary} />
+                  </p>
+
+                  <ul
+                    className="m-0 list-none space-y-1.5 p-0 text-[14.5px] leading-[1.6]"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    {proj.bullets.map((bullet) => (
+                      <li key={bullet} className="flex gap-2.5">
+                        <span
+                          className="font-mono-meta select-none"
+                          style={{ color: "var(--text-muted)" }}
+                          aria-hidden="true"
+                        >
+                          —
+                        </span>
+                        <span>
+                          <HighlightText text={bullet} />
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div
+                    className="font-mono-meta mt-3 text-[12px]"
+                    style={{ color: "var(--text-muted)" }}
+                  >
+                    {proj.stack.join(" · ")}
+                  </div>
+                </div>
+              </article>
+  );
   const activityRange = `${formatMonthYear(contributions.firstDate)} to ${formatMonthYear(contributions.lastDate)}`;
 
   return (
     <PortfolioShell markdown={markdown}>
       <main className="container-ledger pt-10 pb-16 sm:pt-16 sm:pb-24">
+        <TrackingRail />
+        <ScrollReveal />
+        <CursorCrosshair />
         {/* 2. Hero / Identity Block */}
         <section aria-labelledby="hero-name" className="pb-14 sm:pb-20">
           <div className="flex items-start justify-between gap-4 sm:gap-6">
@@ -202,11 +314,13 @@ export default async function HomePage() {
           </div>
         </section>
 
+        <TrackingCard />
+
         {/* 3. About */}
         <section aria-label="About" className="pb-16 sm:pb-20">
           <SectionHeader title="About" />
           <div
-            className="space-y-4 text-[15.5px] leading-[1.68]"
+            className="flex flex-col gap-4 text-[15.5px] leading-[1.68]"
             style={{ color: "var(--text-secondary)" }}
           >
             {portfolio.about.map((paragraph, idx) => (
@@ -216,6 +330,8 @@ export default async function HomePage() {
             ))}
           </div>
         </section>
+
+        <FactoryLine />
 
         {/* 4. Activity */}
         <section aria-label="GitHub Activity" className="pb-16 sm:pb-20">
@@ -369,193 +485,52 @@ export default async function HomePage() {
         <section aria-label="Selected Projects" className="pb-16 sm:pb-20">
           <SectionHeader title="Projects" />
           <div className="space-y-10">
-            {portfolio.projects.map((proj) => (
-              <article key={proj.id} className="ledger-row">
-                <div
-                  className="font-mono-meta text-[12.5px]"
-                  style={{ color: "var(--text-muted)" }}
-                >
-                  {proj.leftLabel}
-                </div>
-
-                <div>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                    <h3
-                      className="m-0 text-[16px] font-medium"
-                      style={{ color: "var(--text-primary)" }}
-                    >
-                      {proj.name}
-                    </h3>
-                    {proj.repoUrl && (
-                      <a
-                        href={proj.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-mono-meta muted-link text-[12px]"
-                      >
-                        GitHub ↗
-                      </a>
-                    )}
-                  </div>
-
-                  {proj.subtitle && (
-                    <div
-                      className="font-mono-meta mt-0.5 text-[12px]"
-                      style={{ color: "var(--text-muted)" }}
-                    >
-                      {proj.subtitle}
-                    </div>
-                  )}
-
-                  {proj.highlight && (
-                    <div className="mt-1.5">
-                      <span className="ledger-pill font-mono-meta inline-block rounded-[2px] px-2 py-[1px] text-[11px]">
-                        {proj.highlight}
-                      </span>
-                    </div>
-                  )}
-
-                  <p
-                    className="mt-2 mb-2.5 text-[15px] leading-[1.6]"
-                    style={{ color: "var(--text-secondary)" }}
-                  >
-                    <HighlightText text={proj.summary} />
-                  </p>
-
-                  <ul
-                    className="m-0 list-none space-y-1.5 p-0 text-[14.5px] leading-[1.6]"
-                    style={{ color: "var(--text-secondary)" }}
-                  >
-                    {proj.bullets.map((bullet) => (
-                      <li key={bullet} className="flex gap-2.5">
-                        <span
-                          className="font-mono-meta select-none"
-                          style={{ color: "var(--text-muted)" }}
-                          aria-hidden="true"
-                        >
-                          —
-                        </span>
-                        <span>
-                          <HighlightText text={bullet} />
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div
-                    className="font-mono-meta mt-3 text-[12px]"
-                    style={{ color: "var(--text-muted)" }}
-                  >
-                    {proj.stack.join(" · ")}
-                  </div>
-                </div>
-              </article>
-            ))}
+            {featuredProjects.map(renderProject)}
           </div>
+          {moreProjects.length > 0 && (
+            <details className="mt-8">
+              <summary
+                className="font-mono-meta cursor-pointer text-[12.5px]"
+                style={{ color: "var(--text-muted)" }}
+              >
+                More projects ({moreProjects.length})
+              </summary>
+              <div className="mt-8 space-y-10">{moreProjects.map(renderProject)}</div>
+            </details>
+          )}
         </section>
 
-        {/* 7. Skills & Operating Domains */}
-        <section id="skills" aria-label="Skills and Operating Domains" className="pb-16 sm:pb-20">
-          <SectionHeader title="Skills & Domains" />
-          <div className="space-y-4">
-            {portfolio.skills.map((group) => (
-              <div key={group.category} className="ledger-row">
-                <div
-                  className="font-mono-meta text-[12.5px]"
-                  style={{ color: "var(--text-muted)" }}
-                >
-                  {group.category}
-                </div>
-                <div
-                  className="font-mono-meta text-[12.5px] leading-[1.75]"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  {group.items.join(" · ")}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 8. Education & Honors */}
-        <section aria-label="Education and Honors" className="pb-16 sm:pb-20">
-          <SectionHeader title="Education & Honors" />
-          <div className="space-y-4">
+        {/* Education & Self-Learning */}
+        <section aria-label="Education and Self-Learning" className="pb-16 sm:pb-20">
+          <SectionHeader title="Education" />
+          <div className="space-y-2">
             {portfolio.education.map((edu) => (
               <div key={edu.institution} className="ledger-row">
-                <div
-                  className="font-mono-meta text-[12.5px]"
-                  style={{ color: "var(--text-muted)" }}
-                >
+                <div className="font-mono-meta text-[12.5px]" style={{ color: "var(--text-muted)" }}>
                   {edu.period}
                 </div>
-                <div>
-                  <div className="flex flex-wrap items-baseline gap-x-2">
-                    <span
-                      className="text-[15px] font-medium"
-                      style={{ color: "var(--text-primary)" }}
-                    >
-                      {edu.institution}
-                    </span>
-                    <span
-                      className="font-mono-meta text-[12px]"
-                      style={{ color: "var(--text-muted)" }}
-                    >
-                      {edu.degree} · {edu.score}
-                    </span>
-                  </div>
-                  <p
-                    className="mt-1 mb-0 text-[14px]"
-                    style={{ color: "var(--text-secondary)" }}
-                  >
-                    {edu.note}
-                  </p>
+                <div className="text-[14.5px]" style={{ color: "var(--text-secondary)" }}>
+                  <span style={{ color: "var(--text-primary)", fontWeight: 500 }}>
+                    {edu.institution}
+                  </span>{" "}
+                  — {edu.degree} · {edu.score}
                 </div>
               </div>
             ))}
-
             <div className="ledger-row pt-2">
-              <div
-                className="font-mono-meta text-[12.5px]"
-                style={{ color: "var(--text-muted)" }}
-              >
+              <div className="font-mono-meta text-[12.5px]" style={{ color: "var(--text-muted)" }}>
                 Awards
               </div>
-              <ul
-                className="m-0 list-none space-y-1.5 p-0 text-[14.5px] leading-[1.6]"
-                style={{ color: "var(--text-secondary)" }}
-              >
-                {portfolio.awards.map((award) => (
-                  <li key={award} className="flex gap-2.5">
-                    <span
-                      className="font-mono-meta select-none"
-                      style={{ color: "var(--text-muted)" }}
-                      aria-hidden="true"
-                    >
-                      —
-                    </span>
-                    <span>
-                      <HighlightText text={award} />
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="ledger-row pt-2">
-              <div
-                className="font-mono-meta text-[12.5px]"
-                style={{ color: "var(--text-muted)" }}
-              >
-                Certifications
+              <div className="text-[14px] leading-[1.6]" style={{ color: "var(--text-secondary)" }}>
+                <HighlightText text={portfolio.awards.slice(0, 2).join(" · ")} />
               </div>
-              <div
-                className="font-mono-meta text-[12px] leading-[1.75]"
-                style={{ color: "var(--text-secondary)" }}
-              >
-                {portfolio.certifications
-                  .map((c) => `${c.name} (${c.issuer}, ${c.year})`)
-                  .join(" · ")}
+            </div>
+            <div className="ledger-row pt-2">
+              <div className="font-mono-meta text-[12.5px]" style={{ color: "var(--text-muted)" }}>
+                Learned on the web
+              </div>
+              <div className="font-mono-meta text-[12px] leading-[1.75]" style={{ color: "var(--text-secondary)" }}>
+                {portfolio.learning}
               </div>
             </div>
           </div>

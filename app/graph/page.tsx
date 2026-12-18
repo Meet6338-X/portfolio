@@ -43,7 +43,6 @@ const clusters = [
     nodes: [
       { label: "DRISHYA", detail: "Vectorized Pandas + Scikit-Learn", href: "https://github.com/Meet6338-X/A-DRISHYA" },
       { label: "Kalpataru", detail: "MobileNetV2 + LSTM/XGBoost agri AI", href: "https://github.com/Meet6338-X/kalpataru" },
-      { label: "Kodacy", detail: "AI/ML Intern · NLP chatbots & regression", href: "" },
     ],
   },
   {
@@ -57,7 +56,7 @@ const clusters = [
   {
     domain: "Tech Ops & Strategy",
     nodes: [
-      { label: "Zoolibots", detail: "66 skills, 22 actions, MCP + Hono + Postgres", href: "https://github.com/Meet6338-X/Zoolibots" },
+      { label: "Zoolibots", detail: "ITC Ledger (GST reconciliation) on 66 skills, 22 actions, MCP + Hono + Postgres", href: "https://github.com/Meet6338-X/Zoolibots" },
       { label: "Vijayratna Ent.", detail: "Tech Ops & AI Automation (1 yr)", href: "" },
       { label: "Consulting & Ops", detail: "Strategy, Product, Finance, Risk, Sales", href: "" },
       { label: "VIT Pune / AISSMS", detail: "B.Tech IT (9.29) · Diploma CS (94.12%)", href: "" },

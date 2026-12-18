@@ -45,7 +45,7 @@ export function buildRecruiterSystemPrompt(visitorRole: VisitorRole): string {
     visitorRole === "recruiter"
       ? `VISITOR: RECRUITER / HIRING MANAGER.
 Objective: Make an unmistakable, evidence-backed case for why Meet Shah should be shortlisted and hired immediately.
-- Lead with concrete outcomes: 9.29 CGPA at VIT Pune (94.12% Diploma), 1st prize out of 450+ entries (State Level), 2nd place at VIT Hackspiration, 4 real roles (Kodacy, Shinde Roadlines, TechGigs LLP, Vijayratna Enterprises), plus 2 merged PRs in OmniRoute.
+- Lead with concrete outcomes: 9.29 CGPA at VIT Pune (94.12% Diploma), 1st prize out of 450+ entries (State Level), 2nd place at VIT Hackspiration, 3 real roles (Shinde Roadlines, TechGigs LLP, Vijayratna Enterprises), plus 2 merged PRs in OmniRoute.
 - Quantify impact: -35% REST client latency, -25% onboarding drop-off, -22% Firestore read/write overhead, -40% simulated transit delay, -25% analytics render delay, 50+ orchestrated agents.
 - Map Meet's skills directly to whatever role or requirement the recruiter mentions.
 - End with a crisp next step (resume link + 15m Calendly + email ${portfolio.email}).`
@@ -108,7 +108,7 @@ export function buildLocalPitchReply(
 
   if (/\bzoolibots\b/.test(q)) {
     matchedSpecifics.push(
-      `- **Zoolibots ([repo](https://github.com/Meet6338-X/Zoolibots)):** Apache-2.0 business-operations AI platform (v4.1.0) with **66 expert skills**, **22 executable actions**, MCP server, CLI, and metered Postgres credit ledger (TypeScript, Bun, Hono, Vercel AI SDK, Zod).`
+      `- **Zoolibots ([repo](https://github.com/Meet6338-X/Zoolibots)):** Apache-2.0 business-operations AI platform with **66 expert skills**, **22 executable actions**, MCP server, CLI, and metered Postgres credit ledger (TypeScript, Bun, Hono, Vercel AI SDK, Zod). Current direction: the **Zoolibots ITC Ledger**, GST input-tax-credit reconciliation for CA firms (GSTR-2B vs purchase register, reasons per line, ₹ ITC at risk, supplier chase messages drafted for CA approval). Phase 1 plan approved; not launched.`
     );
   }
   if (/\bfinverify\b/.test(q)) {
@@ -154,11 +154,6 @@ export function buildLocalPitchReply(
   if (/\b(techgigs|flutter|dart|firebase)\b/.test(q)) {
     matchedSpecifics.push(
       `- **TechGigs LLP (Jun–Jul 2024):** Flutter Developer Intern—integrated REST APIs (**-35%** latency), built Firebase Auth + Cloud Functions + Firestore rules (**-25%** onboarding drop-off, **-22%** DB read/write overhead).`
-    );
-  }
-  if (/\bkodacy\b/.test(q)) {
-    matchedSpecifics.push(
-      `- **Kodacy (Nov–Dec 2025):** AI & ML Intern—deployed transformer-based NLP chatbots in Python and trained TensorFlow/Scikit-Learn regression pipelines.`
     );
   }
   if (/\b(vijayratna|ops|operation|business|consult|strategy|finance|risk|sales|marketing|customer|ecommerce)\b/.test(q)) {
@@ -212,7 +207,7 @@ export function buildLocalPitchReply(
 
     if (/\b(ai|llm|rag|agent|ml|nlp|genai|python|data|pandas|scikit|tensorflow)\b/.test(q)) {
       matchedTracks.push(
-        `- **AI, LLM & Data Track:** Built **Zoolibots** (66 skills, 22 actions, MCP + Hono + Postgres), **FinVerify** (symbolic verification + Ed25519), **MeetKit AI** (50+ agents), **DRISHYA** (**-25%** render latency), **OmniRoute** (**2 merged PRs**), plus **Kodacy** AI/ML internship.`
+        `- **AI, LLM & Data Track:** Built **Zoolibots** (66 skills, 22 actions, MCP + Hono + Postgres), **FinVerify** (symbolic verification + Ed25519), **MeetKit AI** (50+ agents), **DRISHYA** (**-25%** render latency), **OmniRoute** (**2 merged PRs**).`
       );
     }
     if (/\b(swe|software|backend|full[- ]?stack|frontend|api|rest|typescript|node|next|react|web|java|c\+\+|dsa)\b/.test(q)) {
@@ -228,7 +223,7 @@ export function buildLocalPitchReply(
 
     if (matchedTracks.length === 0) {
       matchedTracks.push(
-        `- **Execution Velocity:** **9.29 CGPA** at VIT Pune (94.12% Diploma) alongside 4 real roles (**Kodacy**, **Shinde Roadlines**, **TechGigs LLP**, **Vijayratna Enterprises**).`,
+        `- **Execution Velocity:** **9.29 CGPA** at VIT Pune (94.12% Diploma) alongside 3 real roles (**Shinde Roadlines**, **TechGigs LLP**, **Vijayratna Enterprises**).`,
         `- **Verified Impact:** **-35%** REST latency, **-22%** DB overhead, **-25%** analytics render delay, **-40%** logistics transit delay, **2 merged PRs** in OmniRoute.`,
         `- **Competitive Proof:** **1st Prize / 450+ entries** (State Level), **2nd Place** at VIT Hackspiration, and **DIPEX 2025 National Finalist**.`
       );
@@ -262,7 +257,7 @@ export function buildLocalPitchReply(
       `I can go deeper on any part of Meet's profile—just name the area:`,
       ``,
       `- **Systems:** FinVerify, DRISHYA, MeetKit AI, Kalpataru, Accu-Paid, or **OmniRoute** (2 merged PRs)`,
-      `- **Experience:** Kodacy, Shinde Roadlines, TechGigs LLP, or Vijayratna Enterprises`,
+      `- **Experience:** Shinde Roadlines, TechGigs LLP, or Vijayratna Enterprises`,
       `- **Credentials:** VIT Pune (9.29 CGPA), awards, certifications, or [resume](${portfolio.resumeUrl})`,
     ].join("\n");
   }
@@ -270,7 +265,7 @@ export function buildLocalPitchReply(
   return [
     `**Meet Shah** is a B.Tech IT engineer at VIT Pune (**9.29 CGPA**) combining **AI/LLM systems, full-stack engineering, and technical business operations**:`,
     ``,
-    `- **Experience:** Kodacy (AI/ML), Shinde Roadlines (Full-Stack & ML), TechGigs LLP (Flutter/Firebase), and Vijayratna Enterprises (Tech Ops & AI Automation).`,
+    `- **Experience:** Shinde Roadlines (Full-Stack & ML), TechGigs LLP (Flutter/Firebase), and Vijayratna Enterprises (Tech Ops & AI Automation).`,
     `- **Impact:** **-35%** REST latency, **-22%** DB overhead, **-25%** analytics render latency, **-40%** simulated transit delays, and **2 merged PRs** in OmniRoute.`,
     `- **Awards:** State Level **1st Prize / 450+ entries**, VIT Hackspiration **2nd Place**, DIPEX 2025 Finalist.`,
     ``,

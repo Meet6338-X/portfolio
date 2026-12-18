@@ -188,28 +188,16 @@ export function ActivityHeatmap({ days }: ActivityHeatmapProps) {
         </div>
       </div>
 
-      {/* Bottom readout & legend */}
+      {/* Day readout: only appears while a square is hovered or tapped */}
       <div
-        className="font-mono-meta mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]"
+        className="font-mono-meta mt-2.5 min-h-[16px] text-[11px]"
         style={{ color: "var(--text-muted)" }}
       >
         <span aria-live="polite">
           {activeDay
             ? `${activeDay.count} ${activeDay.count === 1 ? "contribution" : "contributions"} · ${formatDateReadable(activeDay.date)}`
-            : "Hover or tap a square to inspect daily activity"}
+            : ""}
         </span>
-
-        <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span>Less</span>
-          {cellColors.map((bg, idx) => (
-            <span
-              key={idx}
-              className="inline-block h-[10px] w-[10px] rounded-[2px]"
-              style={{ backgroundColor: bg }}
-            />
-          ))}
-          <span>More</span>
-        </div>
       </div>
     </div>
   );

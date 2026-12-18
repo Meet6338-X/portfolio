@@ -235,3 +235,84 @@ button:focus-visible {
     scroll-behavior: auto;
   }
 }
+
+/* ---- Courier-tracking mashup motion ---- */
+@keyframes scan-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes live-ping {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+.scan-event {
+  opacity: 0;
+  animation: scan-in 500ms ease forwards;
+  animation-delay: calc(var(--i, 0) * 110ms + 200ms);
+}
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  animation: live-ping 1.8s ease-out infinite;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-event { animation: none; opacity: 1; }
+  .live-dot::after { display: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---- Software factory line ---- */
+@keyframes factory-run {
+  0% { left: 0%; opacity: 1; }
+  80% { left: calc(80% + 13px); opacity: 1; }
+  92%, 100% { left: calc(80% + 13px); opacity: 0; }
+}
+@keyframes factory-station {
+  0%, 7% { background: var(--accent); transform: scale(1.25); }
+  16%, 100% { background: var(--bg); transform: none; }
+}
+.factory-parcel {
+  left: 0%;
+  margin-left: 2px;
+  animation: factory-run 10s linear infinite;
+}
+.factory-station {
+  animation: factory-station 10s linear infinite;
+  animation-delay: calc(var(--i, 0) * 2s - 0.2s);
+}
+.barcode {
+  display: inline-block;
+  height: 20px;
+  width: 92px;
+  background:
+    repeating-linear-gradient(90deg, var(--text-primary) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, var(--text-primary) 0 2px, transparent 2px 7px);
+  background-blend-mode: normal;
+  opacity: 0.8;
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 4px, #000 4px 5px, transparent 5px 9px, #000 9px 12px, transparent 12px 13px);
+  mask-image: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 4px, #000 4px 5px, transparent 5px 9px, #000 9px 12px, transparent 12px 13px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .factory-parcel { animation: none; left: 50%; }
+  .factory-station { animation: none; }
+}

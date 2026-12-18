@@ -120,33 +120,11 @@ export const portfolio = {
   ],
 
   about: [
-    "Most students write toy CRUD apps between lectures; I learned software while wiring automation into **Vijayratna Enterprises'** live invoicing, sales, and risk bottlenecks—right alongside finishing a **94.12%** Computer Engineering Diploma. When your code breaks an actual operations desk, you stop chasing shiny abstractions and start caring about latency, clean contracts, and things that fail loudly instead of silently.",
-    "Now at VIT Pune (**9.29 CGPA**), I spend my time where messy real-world domains refuse to play nice: making financial LLMs prove their math with **Ed25519 signatures** (FinVerify), keeping **50+ autonomous agents** from deadlocking (MeetKit AI, VendOps), cutting Aadhaar-scale data lag (DRISHYA), and shipping fixes into upstream AI gateways (**OmniRoute**). I build across AI systems, backend/full-stack, and technical ops—treating every system like someone has to run it in production tomorrow morning.",
+    "I don't just write software, I run it like a **factory**. **Claude Code is the build floor**, and around it I build the **orchestration layer**: specs become plans, plans fan out to parallel subagents, an independent reviewer attacks every diff, and passing tests are the only gate to \"done\". One engineer, a whole pipeline. That is how FinVerify, Nitivayu and this site ship at team speed.",
   ],
 
+
   work: [
-    {
-      period: "Nov – Dec 2025",
-      monogram: "KD",
-      company: "Kodacy",
-      role: "Artificial Intelligence & Machine Learning Intern",
-      employmentType: "Internship",
-      location: "Remote",
-      summary:
-        "Built transformer-backed NLP chatbots, supervised regression pipelines, and AI productivity workflows in Python.",
-      bullets: [
-        "Built and deployed custom **NLP chatbots** in Python using transformer-based intent routing.",
-        "Trained and evaluated **Scikit-Learn** and **TensorFlow** regression pipelines for predictive analytics workloads.",
-      ],
-      stack: [
-        "Artificial Intelligence (AI)",
-        "AI Productivity",
-        "Python",
-        "TensorFlow",
-        "Scikit-Learn",
-        "NLP",
-      ],
-    },
     {
       period: "Aug 2024 – Apr 2025",
       monogram: "SR",
@@ -240,12 +218,12 @@ export const portfolio = {
       id: "zoolibots",
       leftLabel: "AI Platform · 2026",
       name: "Zoolibots",
-      subtitle: "v4.1.0 · Business-operations AI platform (Apache-2.0)",
+      subtitle: "Zoolibots ITC Ledger · GST credit reconciliation (Phase 1 plan approved)",
       summary:
-        "Programmable business-operations AI platform packing 66 expert skills, 22 executable actions, an MCP server, CLI, REST API, and metered credit ledger.",
+        "GST input-tax-credit reconciliation for CA firms, built on the Zoolibots platform (66 skills, 22 actions, MCP, credit ledger). A self-serve page that runs on the user's own device: drop in a GSTR-2B file and a purchase-register export, get matched, mismatched and missing invoices with a reason on every line and the ₹ ITC at risk.",
       bullets: [
-        "Engineered with TypeScript, Bun, Node.js, Hono, Vercel AI SDK, and MCP SDK backed by **PostgreSQL** and **Zod** schema validation.",
-        "Bridges **66 expert skills** and **22 executable actions** across 13 operational domains with metered credit accounting per remote run.",
+        "Drafts supplier chase messages for **CA approval before anything sends**, plus a one-page monthly client report; the Phase 1 build plan is approved, not yet launched.",
+        "Three red lines by design: never touches money, never calls GST APIs or files returns, never pools other businesses' data.",
       ],
       stack: [
         "TypeScript",
@@ -258,7 +236,23 @@ export const portfolio = {
       ],
       repoUrl: "https://github.com/Meet6338-X/Zoolibots",
       year: 2026,
-      highlight: "66 expert skills · 22 executable actions · MCP + CLI",
+      highlight: "ITC Ledger · 66 skills · 22 actions · MCP",
+    },
+    {
+      id: "nitivayu",
+      leftLabel: "Governance · 2026",
+      name: "Nitivayu — Crowdsourced Societal Challenge Pipeline",
+      subtitle: "SIH26043 · Governance & Administration",
+      summary:
+        "Durable multi-agent AI pipeline that turns messy, multilingual citizen grievances into structured, university-matched, milestone-tracked research challenges with enforceable SLAs.",
+      bullets: [
+        "Orchestrated **4 Temporal workflows**: real-time triage, weekly batch clustering, monthly macro re-centering, and a **7-day SLA auto-reroute** for universities.",
+        "Built a fleet of Python worker agents for extraction, taxonomy classification, **pgvector semantic dedup**, and explainable university routing behind a FastAPI gateway.",
+      ],
+      stack: ["Temporal", "FastAPI", "PostgreSQL + pgvector", "React + Vite", "sentence-transformers"],
+      repoUrl: "https://github.com/Meet6338-X/Nitivayu",
+      year: 2026,
+      highlight: "Grievance → funded research challenge, durably orchestrated",
     },
     {
       id: "integrated-parcel-transportation",
@@ -448,13 +442,14 @@ export const portfolio = {
   ],
 
   toolkit: [
-    { label: "TS Dev Loop", value: "Bun 1.4 · Vite+ / Vite 8 · Oxlint · Oxfmt · tsrs · tsgo" },
-    { label: "Frontend & UI", value: "SolidJS · HTMX · Next.js App Router · Tailwind CSS v4" },
-    { label: "Backend & Data", value: "Rust (axum/ntex + sqlx) · ElysiaJS · Hono · Postgres · Dragonfly · Valkey · DuckDB · ClickHouse" },
-    { label: "Python & AI Sidecar", value: "uv · ruff · ty · vLLM / SGLang · TensorFlow · Scikit-Learn · Pandas" },
-    { label: "Mobile & Cloud", value: "Flutter · Dart · Firebase · Cloudflare Edge · Vercel" },
-    { label: "Ops & Competitive", value: "Workflow Audits · Risk & Finance Controls · C++ STL" },
+    { label: "Software Factory", value: "Claude Code as the build floor · specs → plans → parallel subagents → independent reviewer → tests as the gate · I ship the pipeline, not just the code" },
+    { label: "Orchestration Layer", value: "Herdr + swarm orchestration · Executor MCP as the single tool gateway · custom skills & hooks · agent routing · worktree isolation · verify-before-done loops · cost/latency budgets per agent" },
+    { label: "Thinking Frameworks", value: "First principles · Inversion (how would this fail?) · Lotus Blossom (1 problem → 8 angles → 64 ideas) · Second-order effects · Pre-mortems" },
+    { label: "Stack", value: "TypeScript (Bun, Next.js, Hono) · Python (uv, ruff) · Rust · Flutter · Postgres · DuckDB · Cloudflare" },
   ],
+
+  learning:
+    "Self-taught from the open internet — docs, source code, papers, CS50x, NVIDIA DLI, Hugging Face — then proven in shipped systems.",
 
   education: [
     {
@@ -578,7 +573,6 @@ export const portfolio = {
       "Software Engineer Pune",
       "Technical Operations AI Automation",
       "Full Stack Engineer ML Developer",
-      "Kodacy AI ML Intern",
       "Shinde Roadlines",
       "TechGigs LLP Flutter",
       "Vijayratna Enterprises",
