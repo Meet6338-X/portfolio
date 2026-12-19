@@ -158,6 +158,9 @@ test("chat shows CGPA only when the visitor asks for it", () => {
 test("removed capacity tool redirects home, film files are cached", async () => {
   const nextConfig = (await import("../next.config")).default;
   const redirects = await nextConfig.redirects!();
+  const legacy = redirects.find((r) => r.has?.some((h) => h.type === "host" && h.value === "meet.is-a.dev"));
+  expect(legacy?.destination).toBe("https://meet0x.com/:path*");
+  expect(legacy?.permanent).toBe(true);
   const hit = redirects.find((r) => r.source === "/tools/capacity-calculator");
   expect(hit?.destination).toBe("/");
   expect(hit?.permanent).toBe(true);

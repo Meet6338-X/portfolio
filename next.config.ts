@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: "meet.is-a.dev" }],
+        destination: "https://meet0x.com/:path*",
+        permanent: true,
+      },
+      {
         source: "/tools/capacity-calculator",
         destination: "/",
         permanent: true,
