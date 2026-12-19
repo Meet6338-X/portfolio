@@ -82,28 +82,28 @@ export const contributions: ContributionsSummary =
 export const portfolio = {
   name: "Meet Shah",
   fullName: "Meet Vidyut Shah",
-  handle: "Meet6338-X",
+  handle: "meet0x",
   status: "Building",
   locations: "Pune / Remote",
   availability: "Open to Summer SWE, AI & Technical Ops Roles",
   roleLine: "AI Engineer, Full-Stack Software & Technical Operations Builder",
   email: "shahmeet644@gmail.com",
   phone: "+91 8080037798",
-  locationFull: "Pune, Maharashtra, India",
+  locationFull: "Pune",
   resumeUrl:
     "https://drive.google.com/drive/folders/1xQUTthMHDokDid00l1y2SXnD6ShH6dld?usp=sharing",
   calendlyUrl: "https://calendly.com/meet6338/15-min-meeting",
   avatarPath: "/pfpimage.jpg",
 
-  bio: "AI Engineer and Full-Stack Software Engineer studying B.Tech IT at VIT Pune (**9.29 CGPA**), building LLM verification pipelines, multi-agent harnesses, Flutter/Firebase apps, and AI-automated business operations. Won **1st prize out of 450+ entries** at a state-level logistics competition and **2nd place** at VIT Pune's Hackspiration hackathon.",
+  bio: "AI Engineer and Full-Stack Software Engineer. B.Tech IT at VIT Pune (**9.29 CGPA**). I build LLM verification pipelines, multi-agent systems, mobile apps of every kind, and AI automation for business operations. I won **1st prize out of 450+ entries** at a state-level logistics competition and **2nd place** at the VIT Pune Hackspiration hackathon.",
 
   links: {
-    website: { label: "meet.is-a.dev", href: "https://meet.is-a.dev" },
-    github: { label: "/Meet6338-X", href: "https://github.com/Meet6338-X" },
-    x: { label: "/Meet_644", href: "https://x.com/Meet_644" },
+    website: { label: "meet0x.com", href: "https://meet0x.com" },
+    github: { label: "/meet0x", href: "https://github.com/meet0x" },
+    x: { label: "/Meet0x", href: "https://x.com/Meet0x" },
     linkedin: {
-      label: "/meet-shah-co",
-      href: "https://www.linkedin.com/in/meet-shah-co",
+      label: "/meet0x",
+      href: "https://www.linkedin.com/in/meet0x",
     },
     leetcode: { label: "leetcode", href: "https://leetcode.com/u/bugslayermeet" },
     buymeacoffee: {
@@ -113,16 +113,16 @@ export const portfolio = {
   },
 
   pinnedRepos: [
-    { name: "kalpataru", lang: "Python", href: "https://github.com/Meet6338-X/kalpataru" },
-    { name: "MeetKitAI", lang: "Python", href: "https://github.com/Meet6338-X/MeetKitAI" },
-    { name: "A-DRISHYA", lang: "Python", href: "https://github.com/Meet6338-X/A-DRISHYA" },
-    { name: "App-Roadline", lang: "Dart", href: "https://github.com/Meet6338-X/App-Roadline" },
+    { name: "kalpataru", lang: "Python", href: "https://github.com/meet0x/kalpataru" },
+    { name: "MeetKitAI", lang: "Python", href: "https://github.com/meet0x/MeetKitAI" },
+    { name: "A-DRISHYA", lang: "Python", href: "https://github.com/meet0x/A-DRISHYA" },
+    { name: "App-Roadline", lang: "Dart", href: "https://github.com/meet0x/App-Roadline" },
   ],
 
   about: [
-    "I don't just write software, I run it like a **factory**. **Claude Code is the build floor**, and around it I build the **orchestration layer**: specs become plans, plans fan out to parallel subagents, an independent reviewer attacks every diff, and passing tests are the only gate to \"done\". One engineer, a whole pipeline. That is how FinVerify, Nitivayu and this site ship at team speed.",
+    "I build software with AI agents in a pipeline. Builders write the code, an independent reviewer checks every change, and tests decide what ships.",
+    "I think from first principles first. Then I use inversion and ask how the work could fail.",
   ],
-
 
   work: [
     {
@@ -132,13 +132,13 @@ export const portfolio = {
       companyUrl:
         "https://tracxn.com/d/legal-entities/india/shinde-roadlines-private-limited/__2lUXPY1xYPdb8NuGgC49g_FTHdenoxRrMN-GDBKBgSw",
       role: "Full Stack Engineer & ML Developer",
-      employmentType: "Full-Stack / ML",
-      location: "Maharashtra, India · Hybrid",
+      employmentType: "",
+      location: "",
       summary:
-        "Architected an Integrated Parcel Management System with **ML-based resource analysis** and live fleet telemetry for goods transport.",
+        "I built a parcel management system with live fleet tracking for goods transport.",
       bullets: [
-        "Built **Flutter** driver and dispatch clients backed by **Firebase** real-time sync and Python route-optimization services.",
-        "Applied ML-based resource analysis to cut simulated transit delays by **40%** across multi-stop logistics corridors.",
+        "I built mobile apps for drivers and dispatch, with live sync and route planning.",
+        "Machine learning cut simulated transit delays by **40%**.",
       ],
       stack: [
         "Machine Learning",
@@ -150,7 +150,7 @@ export const portfolio = {
       ],
       link: {
         label: "App-Roadline ↗",
-        href: "https://github.com/Meet6338-X/App-Roadline",
+        href: "https://github.com/meet0x/App-Roadline",
       },
     },
     {
@@ -159,13 +159,13 @@ export const portfolio = {
       company: "TechGigs LLP",
       companyUrl: "https://www.linkedin.com/company/techgigs/posts/",
       role: "Flutter Developer Intern",
-      employmentType: "Internship",
-      location: "Pune District, Maharashtra, India",
+      employmentType: "",
+      location: "Pune",
       summary:
-        "Built cross-platform Flutter modules, REST integrations, and Firebase serverless backends under multi-developer Git workflows.",
+        "I built mobile app modules and backend services in a team.",
       bullets: [
-        "Integrated modular Flutter interfaces with external REST APIs, cutting client response latency by **35%**.",
-        "Architected Firebase Auth, Cloud Functions, and Firestore caching rules, reducing onboarding drop-off by **25%** and DB read/write overhead by **22%**.",
+        "I linked app screens to external APIs and cut client response time by **35%**.",
+        "I built sign-in, server functions and caching rules. Onboarding drop-off fell **25%** and database load fell **22%**.",
       ],
       stack: [
         "Flutter",
@@ -182,14 +182,12 @@ export const portfolio = {
       company: "Vijayratna Enterprises",
       companyUrl: "https://www.vijayratna.com",
       role: "Technical Operations & AI Automation Developer",
-      employmentType: "Part-time",
-      location: "Pune City, Maharashtra, India · On-site",
+      employmentType: "",
+      location: "Pune",
       summary:
-        "Designed systemized technical and **business operations pipelines**—connecting AI automation, internal SOPs, and commercial reporting across finance, sales, and customer workflows.",
+        "I automated invoicing, sales and risk tasks for a business.",
       bullets: [
-        "Modeled operational systems mapping intake, vendor/client coordination, invoicing, and **risk checks** into repeatable automation pipelines.",
-        "Built **AI-assisted workflow scripts** and structured tracking layers to remove manual handoff bottlenecks across daily business operations and business development.",
-        "Standardized cross-functional execution playbooks spanning **consulting-style bottleneck audits**, e-commerce/client fulfillment, and post-delivery customer success.",
+        "I built AI scripts and tracking tools that removed manual handoffs in daily work.",
       ],
       stack: [
         "Business Operations",
@@ -220,10 +218,10 @@ export const portfolio = {
       name: "Zoolibots",
       subtitle: "Zoolibots ITC Ledger · GST credit reconciliation (Phase 1 plan approved)",
       summary:
-        "GST input-tax-credit reconciliation for CA firms, built on the Zoolibots platform (66 skills, 22 actions, MCP, credit ledger). A self-serve page that runs on the user's own device: drop in a GSTR-2B file and a purchase-register export, get matched, mismatched and missing invoices with a reason on every line and the ₹ ITC at risk.",
+        "A planned tool that matches GST input tax credit for CA firms. It is not launched.",
       bullets: [
-        "Drafts supplier chase messages for **CA approval before anything sends**, plus a one-page monthly client report; the Phase 1 build plan is approved, not yet launched.",
-        "Three red lines by design: never touches money, never calls GST APIs or files returns, never pools other businesses' data.",
+        "It will match a GSTR-2B file to purchase records and give a reason for each line.",
+        "It drafts supplier messages for **CA approval before anything sends**. It never files returns.",
       ],
       stack: [
         "TypeScript",
@@ -234,7 +232,7 @@ export const portfolio = {
         "PostgreSQL",
         "Zod",
       ],
-      repoUrl: "https://github.com/Meet6338-X/Zoolibots",
+      repoUrl: "https://github.com/meet0x/Zoolibots",
       year: 2026,
       highlight: "ITC Ledger · 66 skills · 22 actions · MCP",
     },
@@ -244,15 +242,15 @@ export const portfolio = {
       name: "Nitivayu — Crowdsourced Societal Challenge Pipeline",
       subtitle: "SIH26043 · Governance & Administration",
       summary:
-        "Durable multi-agent AI pipeline that turns messy, multilingual citizen grievances into structured, university-matched, milestone-tracked research challenges with enforceable SLAs.",
+        "A multi-agent AI pipeline that turns citizen complaints in many languages into research challenges for universities.",
       bullets: [
-        "Orchestrated **4 Temporal workflows**: real-time triage, weekly batch clustering, monthly macro re-centering, and a **7-day SLA auto-reroute** for universities.",
-        "Built a fleet of Python worker agents for extraction, taxonomy classification, **pgvector semantic dedup**, and explainable university routing behind a FastAPI gateway.",
+        "I built **4 durable workflows**: live triage, weekly grouping, monthly re-centering and **7-day deadline rerouting**.",
+        "I built worker agents that extract data, sort topics, remove duplicates by meaning and route each case to a university.",
       ],
       stack: ["Temporal", "FastAPI", "PostgreSQL + pgvector", "React + Vite", "sentence-transformers"],
-      repoUrl: "https://github.com/Meet6338-X/Nitivayu",
+      repoUrl: "https://github.com/meet0x/Nitivayu",
       year: 2026,
-      highlight: "Grievance → funded research challenge, durably orchestrated",
+      highlight: "Citizen complaint to research challenge",
     },
     {
       id: "integrated-parcel-transportation",
@@ -260,13 +258,13 @@ export const portfolio = {
       name: "Integrated Parcel Transportation Management System",
       subtitle: "1st Prize / 450+ entries · State Level Competition",
       summary:
-        "Real-time parcel tracking, fleet telemetry, and algorithmic route optimization platform.",
+        "Real-time parcel tracking, fleet data and route planning.",
       bullets: [
-        "Built live Flutter driver and dispatch clients synchronized with Firebase telemetry and Python routing services.",
-        "Algorithmic route optimization engine cut simulated transit delays by **40%** across multi-stop delivery legs.",
+        "I built live driver and dispatch apps that sync fleet data.",
+        "Route planning cut simulated transit delays by **40%**.",
       ],
       stack: ["Flutter", "Firebase", "Python", "Route Optimization"],
-      repoUrl: "https://github.com/Meet6338-X/delivery_app",
+      repoUrl: "https://github.com/meet0x/delivery_app",
       year: 2025,
       highlight: "1st prize out of 450+ entries at MM Polytechnic",
     },
@@ -274,15 +272,15 @@ export const portfolio = {
       id: "drishya-data-intelligence",
       leftLabel: "Data · 2026",
       name: "DRISHYA — Data Intelligence System",
-      subtitle: "Aadhaar-scale analytical engine",
+      subtitle: "Analytics for Aadhaar-scale data",
       summary:
-        "Decision intelligence platform processing high-volume Aadhaar transaction datasets across 8 modules.",
+        "A data dashboard for large Aadhaar transaction datasets, with 8 modules.",
       bullets: [
-        "Replaced row-wise Python loops with vectorized Pandas aggregations, cutting module render delays by **25%**.",
-        "Connected Scikit-Learn clustering and trend detection to an interactive Streamlit analyst console.",
+        "I made the data steps faster and cut module render delays by **25%**.",
+        "I added clustering and trend detection to an interactive analyst dashboard.",
       ],
       stack: ["Python", "Pandas", "Scikit-Learn", "Streamlit"],
-      repoUrl: "https://github.com/Meet6338-X/A-DRISHYA",
+      repoUrl: "https://github.com/meet0x/A-DRISHYA",
       year: 2026,
       highlight: "25% faster analytics rendering across 8 modules",
     },
@@ -290,15 +288,15 @@ export const portfolio = {
       id: "meetkit-ai",
       leftLabel: "Agents · 2026",
       name: "MeetKit AI",
-      subtitle: "Agent skill & orchestration framework",
+      subtitle: "Agent skill framework",
       summary:
-        "Agent framework and productivity layer built with Python, Node.js, TypeScript, and REST APIs to equip and coordinate 50+ autonomous agents.",
+        "A framework that gives skills to 50+ autonomous agents and coordinates them.",
       bullets: [
-        "Architected asynchronous REST messaging and composable skill modules so agents execute specialized workflows reliably.",
-        "Improved microservice execution velocity and iteration speed across multi-agent pipelines.",
+        "I built async messaging and skill modules so agents run set tasks reliably.",
+        "This made multi-agent pipelines faster to run and to change.",
       ],
       stack: ["Python", "Node.js", "TypeScript", "REST APIs", "Agentic AI"],
-      repoUrl: "https://github.com/Meet6338-X/MeetKitAI",
+      repoUrl: "https://github.com/meet0x/MeetKitAI",
       year: 2026,
       highlight: "Coordinates 50+ autonomous agents",
     },
@@ -306,15 +304,15 @@ export const portfolio = {
       id: "vendops-agentic-harness",
       leftLabel: "Harness · 2026",
       name: "VendOps Agentic Harness",
-      subtitle: "Agent execution runtime & operator UI",
+      subtitle: "Agent runtime and operator console",
       summary:
-        "Standalone Python execution harness paired with a TypeScript operator console (vendops-ui) for bounded, inspectable agent runs.",
+        "A runtime for agent runs, with an operator console to inspect them.",
       bullets: [
-        "Isolated tool execution boundaries, timeout budgets, and state handoffs to keep agent runs deterministic and debuggable.",
-        "Built a dedicated TypeScript operator interface (vendops-ui) to monitor step traces and execution telemetry.",
+        "I set tool limits, time limits and state handoffs so agent runs stay repeatable.",
+        "I built an operator console that shows step traces and run data.",
       ],
       stack: ["Python", "TypeScript", "Agent Harness", "Telemetry UI"],
-      repoUrl: "https://github.com/Meet6338-X/VendOps-Agentic-Harness",
+      repoUrl: "https://github.com/meet0x/VendOps-Agentic-Harness",
       year: 2026,
     },
     {
@@ -323,15 +321,15 @@ export const portfolio = {
       name: "FinVerify",
       subtitle: "Proof-carrying financial LLM verification",
       summary:
-        "Deterministic symbolic re-execution for financial LLM outputs grounded against SEC EDGAR filings.",
+        "Checks financial LLM outputs by re-running the math against SEC EDGAR filings.",
       bullets: [
-        "Re-executes model-generated financial ratios symbolically against SEC EDGAR ground truth instead of trusting token arithmetic.",
-        "Issues **Ed25519-signed**, tamper-evident verification certificates for every audited claim.",
+        "It re-runs model-made financial ratios against SEC EDGAR data. It does not trust the model's arithmetic.",
+        "It signs each checked claim with an **Ed25519** certificate that shows tampering.",
       ],
       stack: ["Python", "Symbolic Execution", "Ed25519", "SEC EDGAR"],
-      repoUrl: "https://github.com/Meet6338-X/finverify",
+      repoUrl: "https://github.com/meet0x/finverify",
       year: 2026,
-      highlight: "Cryptographic Ed25519 proof certificates",
+      highlight: "Signed proof certificates",
     },
     {
       id: "kalpataru",
@@ -339,13 +337,13 @@ export const portfolio = {
       name: "Kalpataru — Agricultural AI Platform",
       subtitle: "DIPEX 2025 National Finalist",
       summary:
-        "Multi-model agricultural intelligence combining leaf disease vision with market and irrigation forecasts.",
+        "Farm AI that detects leaf disease and forecasts market rates and irrigation needs.",
       bullets: [
-        "Paired MobileNetV2 plant disease classification with an ensemble of LSTM, XGBoost, Prophet, and Random Forest.",
-        "Forecasts mandi market rates and optimizes irrigation timing from crop and weather signals.",
+        "It checks plant leaf photos for disease.",
+        "It forecasts mandi market rates and irrigation timing from crop and weather data.",
       ],
       stack: ["Python", "MobileNetV2", "LSTM", "XGBoost", "Prophet"],
-      repoUrl: "https://github.com/Meet6338-X/kalpataru",
+      repoUrl: "https://github.com/meet0x/kalpataru",
       year: 2025,
       highlight: "DIPEX 2025 National Level Finalist",
     },
@@ -355,12 +353,12 @@ export const portfolio = {
       name: "Accu-Paid",
       subtitle: "Cited reconciliation agent",
       summary:
-        "Hinglish-first payroll and vendor-reconciliation agent requiring cited proof before any payout executes.",
+        "A payroll and vendor payment checker that needs cited proof before any payout.",
       bullets: [
-        "Verifies every rupee against cited invoice and ledger lines with a mandatory human approval gate.",
+        "It checks every rupee against cited invoice and ledger lines. A human must approve each payout.",
       ],
       stack: ["Python", "Agentic AI", "Document Reconciliation"],
-      repoUrl: "https://github.com/Meet6338-X/Accu-Paid",
+      repoUrl: "https://github.com/meet0x/Accu-Paid",
       year: 2026,
     },
   ] satisfies ProjectEntry[],
@@ -442,21 +440,21 @@ export const portfolio = {
   ],
 
   toolkit: [
-    { label: "Software Factory", value: "Claude Code as the build floor · specs → plans → parallel subagents → independent reviewer → tests as the gate · I ship the pipeline, not just the code" },
-    { label: "Orchestration Layer", value: "Herdr + swarm orchestration · Executor MCP as the single tool gateway · custom skills & hooks · agent routing · worktree isolation · verify-before-done loops · cost/latency budgets per agent" },
-    { label: "Thinking Frameworks", value: "First principles · Inversion (how would this fail?) · Lotus Blossom (1 problem → 8 angles → 64 ideas) · Second-order effects · Pre-mortems" },
+    { label: "Software Factory", value: "Claude Code builds. Specs become plans. Subagents build in parallel. An independent reviewer checks each change. Tests decide what ships." },
+    { label: "Agent Control", value: "Herdr, swarm orchestration, and Executor MCP as the one tool gateway. Custom skills and hooks. Isolated worktrees. Checks before done." },
+    { label: "Thinking Frameworks", value: "First principles. Inversion: how could this fail? Second-order effects. Pre-mortems." },
     { label: "Stack", value: "TypeScript (Bun, Next.js, Hono) · Python (uv, ruff) · Rust · Flutter · Postgres · DuckDB · Cloudflare" },
   ],
 
   learning:
-    "Self-taught from the open internet — docs, source code, papers, CS50x, NVIDIA DLI, Hugging Face — then proven in shipped systems.",
+    "I taught myself from docs, source code, papers, Hugging Face, YouTube and X.",
 
   education: [
     {
       period: "2025 – Present",
       institution: "Vishwakarma Institute of Technology (VIT), Pune",
       degree: "B.Tech in Information Technology",
-      score: "9.29 / 10.0 CGPA",
+      score: "",
       note: "Lateral entry via Diploma; Hackspiration Hackathon 2nd place winner.",
     },
     {
@@ -464,7 +462,7 @@ export const portfolio = {
       institution: "AISSMS Polytechnic, Pune",
       degree: "Diploma in Computer Engineering",
       score: "94.12%",
-      note: "Distinction; core grounding in Java, C++, OS, DBMS, and networking.",
+      note: "Distinction. Core study of Java, C++, OS, DBMS and networking.",
     },
   ] satisfies EducationEntry[],
 
@@ -523,11 +521,10 @@ export const portfolio = {
       homepageUrl: "https://omniroute.online",
       role: "Open-Source Contributor (2 Merged PRs · 2 Diagnostics)",
       summary:
-        "Contributed routing correctness fixes, CI quality-gate repairs, and cache/retry bug diagnostics to OmniRoute—an MIT-licensed AI gateway supporting 350+ providers and 1,200+ models.",
+        "I fixed routing and CI bugs in OmniRoute, an open-source AI gateway for 350+ providers and 1,200+ models.",
       bullets: [
-        "**PR #11598 (merged, +295/−23 across 3 files):** Fixed `autoCombo` routing in `models_dev_tier`—enforcing lifecycle veto handling, deterministic cross-provider capability merging, and variant inheritance (**5/5** tests passing).",
-        "**PR #11609 (merged):** Unblocked CI quality gates via `env-doc` sync fixes and Stryker mutation-test `tap.testFiles` registration (**4/4** tests passing).",
-        "**Root-cause issues (#11559, #11611):** Diagnosed same-UTC-day semantic cache TTL non-expiration (ISO vs SQLite `datetime('now')` text compare) and `EXPIRED_RETRY_MAX` bypassing terminal-skip for GitHub Copilot OAuth connections.",
+        "**PR #11598 (merged):** I fixed model-tier routing. **5/5** tests pass.",
+        "**PR #11609 (merged):** I fixed CI checks (**4/4** tests pass). I also diagnosed two cache and retry bugs (#11559, #11611).",
       ],
       prs: [
         {
@@ -555,20 +552,21 @@ export const portfolio = {
   ] satisfies OpenSourceContribution[],
 
   colophon: {
-    motto: "Build for real users · Measure under load · Keep the surface quiet",
+    motto: "",
   },
 
   seo: {
     title: "Meet Shah — AI Engineer & Full-Stack Software Engineer",
     description:
-      "Meet Shah — AI Engineer & Full-Stack Software Engineer (VIT Pune, 9.29 CGPA). Builder of Zoolibots, FinVerify, DRISHYA & OmniRoute contributor. Open to SWE.",
+      "Meet Shah — AI Engineer & Full-Stack Software Engineer (VIT Pune). Builder of Zoolibots, FinVerify, DRISHYA & OmniRoute contributor. Open to SWE.",
     keywords: [
       "Meet Shah",
       "Meet Shah AI",
       "Meet Shah AI Engineer",
       "Meet Vidyut Shah",
       "Meet6338-X",
-      "meet.is-a.dev",
+      "meet0x",
+      "meet0x.com",
       "AI Engineer Pune",
       "Software Engineer Pune",
       "Technical Operations AI Automation",
@@ -591,6 +589,6 @@ export const portfolio = {
       "Zoolibots MCP AI Platform",
       "Next.js TypeScript Portfolio",
     ],
-    twitterHandle: "@Meet_644",
+    twitterHandle: "@Meet0x",
   },
 };

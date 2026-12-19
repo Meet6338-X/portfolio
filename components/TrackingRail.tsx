@@ -9,7 +9,7 @@ interface Stop {
 }
 
 const SHORT: Record<string, string> = {
-  "Shipment tracking": "Shipment",
+  Film: "Film",
   About: "About",
   "Software factory": "Factory",
   "GitHub Activity": "Activity",

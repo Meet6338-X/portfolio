@@ -247,17 +247,13 @@ export default async function BlogPostDetailPage({
               </Link>
             </div>
             <p className="mt-2 mb-0 text-[13.5px] leading-[1.6]" style={{ color: "var(--text-secondary)" }}>
-              B.Tech IT at VIT Pune (9.29 CGPA). Explore{" "}
+              B.Tech IT at VIT Pune. Explore{" "}
               <Link href="/about" className="editorial-link">
                 about
               </Link>
               ,{" "}
               <Link href="/graph" className="editorial-link">
                 knowledge graph
-              </Link>
-              ,{" "}
-              <Link href="/tools/capacity-calculator" className="editorial-link">
-                capacity calculator
               </Link>
               , or{" "}
               <Link href="/contact" className="editorial-link">

@@ -1,15 +1,15 @@
 const stations = [
-  { n: "01", name: "Spec", text: "Goal and constraints from first principles, then an inversion pass: how will this fail?" },
-  { n: "02", name: "Plan", text: "Lotus Blossom: one problem, eight angles. Pick one, slice it into checkable steps." },
-  { n: "03", name: "Build", text: "Parallel Claude Code subagents in isolated worktrees. The build floor never idles." },
-  { n: "04", name: "Review", text: "An independent, read-only reviewer attacks every diff before I do." },
-  { n: "05", name: "Gate", text: "Typecheck, lint, build, tests. Nothing ships on a claim, only on printed output." },
+  { n: "01", name: "Spec", text: "I write the goal and limits. Then I ask how it could fail." },
+  { n: "02", name: "Plan", text: "Split the problem into steps. Each step has a check." },
+  { n: "03", name: "Build", text: "Claude Code subagents build in parallel. Each has its own worktree." },
+  { n: "04", name: "Review", text: "An independent reviewer checks every change. It cannot edit code." },
+  { n: "05", name: "Gate", text: "Typecheck, lint, build and tests must pass. I read the output." },
 ];
 
 const controlPlane = [
-  { name: "Herdr", text: "Herdr and swarm orchestration run the whole agent fleet at once." },
-  { name: "Swarm orchestration", text: "Every problem is routed to the right agent, and none is left unowned." },
-  { name: "Executor MCP", text: "Executor MCP is the single gateway to every tool and app the swarm touches." },
+  { name: "Herdr", text: "Herdr runs many agents at the same time." },
+  { name: "Swarm orchestration", text: "Swarm orchestration gives each task to one agent." },
+  { name: "Executor MCP", text: "Executor MCP is the one gateway to all tools." },
 ];
 
 /** Software-factory mashup: a parcel rides a conveyor through five stations. */
@@ -24,7 +24,7 @@ export function FactoryLine() {
           Software Factory
         </h2>
         <span className="font-mono-meta text-[12px]" style={{ color: "var(--text-muted)" }}>
-          the line every project ships through
+          how every project ships
         </span>
       </div>
 
@@ -61,7 +61,7 @@ export function FactoryLine() {
 
       <div className="hairline-box mt-7 p-3.5 sm:p-4">
         <div className="font-mono-meta mb-2 text-[11px] uppercase tracking-[0.08em]" style={{ color: "var(--text-muted)" }}>
-          Control plane · nothing falls through
+          Control plane
         </div>
         <div className="flex flex-wrap gap-2">
           {controlPlane.map((c) => (

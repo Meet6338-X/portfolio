@@ -45,7 +45,7 @@ export function buildRecruiterSystemPrompt(visitorRole: VisitorRole): string {
     visitorRole === "recruiter"
       ? `VISITOR: RECRUITER / HIRING MANAGER.
 Objective: Make an unmistakable, evidence-backed case for why Meet Shah should be shortlisted and hired immediately.
-- Lead with concrete outcomes: 9.29 CGPA at VIT Pune (94.12% Diploma), 1st prize out of 450+ entries (State Level), 2nd place at VIT Hackspiration, 3 real roles (Shinde Roadlines, TechGigs LLP, Vijayratna Enterprises), plus 2 merged PRs in OmniRoute.
+- Lead with concrete outcomes: studies at VIT Pune, 1st prize out of 450+ entries (State Level), 2nd place at VIT Hackspiration, 3 real roles (Shinde Roadlines, TechGigs LLP, Vijayratna Enterprises), plus 2 merged PRs in OmniRoute.
 - Quantify impact: -35% REST client latency, -25% onboarding drop-off, -22% Firestore read/write overhead, -40% simulated transit delay, -25% analytics render delay, 50+ orchestrated agents.
 - Map Meet's skills directly to whatever role or requirement the recruiter mentions.
 - End with a crisp next step (resume link + 15m Calendly + email ${portfolio.email}).`
@@ -68,7 +68,7 @@ ${fullContext}
 STRICT RULES:
 1. Only state facts present in the portfolio record above. Never invent companies, metrics, or dates.
 2. Keep replies crisp, high-signal, and scannable (under 200 words unless asked for a deep dive). Use short bullet points with bold key numbers.
-3. No hollow buzzwords ("passionate rockstar", "synergy"). Let shipped systems, CGPA, competition wins, merged PRs, and latency/cost reductions carry the pitch.
+3. No hollow buzzwords ("passionate rockstar", "synergy"). Let shipped systems, competition wins, merged PRs, and latency/cost reductions carry the pitch.
 4. When a recruiter describes a role or pastes requirements, explicitly match Meet's matching projects, internships, and stack to each requirement.
 5. Include Meet's resume link (${portfolio.resumeUrl}), 15-min booking link (${portfolio.calendlyUrl}), or email (${portfolio.email}) whenever hiring/contact/next steps come up.`;
 }
@@ -108,37 +108,37 @@ export function buildLocalPitchReply(
 
   if (/\bzoolibots\b/.test(q)) {
     matchedSpecifics.push(
-      `- **Zoolibots ([repo](https://github.com/Meet6338-X/Zoolibots)):** Apache-2.0 business-operations AI platform with **66 expert skills**, **22 executable actions**, MCP server, CLI, and metered Postgres credit ledger (TypeScript, Bun, Hono, Vercel AI SDK, Zod). Current direction: the **Zoolibots ITC Ledger**, GST input-tax-credit reconciliation for CA firms (GSTR-2B vs purchase register, reasons per line, ₹ ITC at risk, supplier chase messages drafted for CA approval). Phase 1 plan approved; not launched.`
+      `- **Zoolibots ([repo](https://github.com/meet0x/Zoolibots)):** Apache-2.0 business-operations AI platform with **66 expert skills**, **22 executable actions**, MCP server, CLI, and metered Postgres credit ledger (TypeScript, Bun, Hono, Vercel AI SDK, Zod). Current direction: the **Zoolibots ITC Ledger**, GST input-tax-credit reconciliation for CA firms (GSTR-2B vs purchase register, reasons per line, ₹ ITC at risk, supplier chase messages drafted for CA approval). Phase 1 plan approved; not launched.`
     );
   }
   if (/\bfinverify\b/.test(q)) {
     matchedSpecifics.push(
-      `- **FinVerify ([repo](https://github.com/Meet6338-X/finverify)):** Prevents LLM financial arithmetic drift by re-executing model-extracted ratios symbolically against SEC EDGAR ground truth and signing outputs with tamper-evident **Ed25519** certificates.`
+      `- **FinVerify ([repo](https://github.com/meet0x/finverify)):** Prevents LLM financial arithmetic drift by re-executing model-extracted ratios symbolically against SEC EDGAR ground truth and signing outputs with tamper-evident **Ed25519** certificates.`
     );
   }
   if (/\b(drishya|a-drishya|aadhaar)\b/.test(q)) {
     matchedSpecifics.push(
-      `- **DRISHYA ([repo](https://github.com/Meet6338-X/A-DRISHYA)):** Aadhaar-scale decision intelligence platform; replaced row-wise transforms with vectorized Pandas aggregations, cutting module render latency by **25%** across 8 modules.`
+      `- **DRISHYA ([repo](https://github.com/meet0x/A-DRISHYA)):** Aadhaar-scale decision intelligence platform; replaced row-wise transforms with vectorized Pandas aggregations, cutting module render latency by **25%** across 8 modules.`
     );
   }
   if (/\bmeetkit\b/.test(q)) {
     matchedSpecifics.push(
-      `- **MeetKit AI ([repo](https://github.com/Meet6338-X/MeetKitAI)):** Agent framework and skill layer built with Python, Node.js, and TypeScript coordinating **50+ autonomous agents** over async REST APIs.`
+      `- **MeetKit AI ([repo](https://github.com/meet0x/MeetKitAI)):** Agent framework and skill layer built with Python, Node.js, and TypeScript coordinating **50+ autonomous agents** over async REST APIs.`
     );
   }
   if (/\bvendops\b/.test(q)) {
     matchedSpecifics.push(
-      `- **VendOps Agentic Harness ([repo](https://github.com/Meet6338-X/VendOps-Agentic-Harness)):** Python execution harness paired with \`vendops-ui\` (TypeScript) for isolated tool boundaries, timeout budgets, and inspectable agent traces.`
+      `- **VendOps Agentic Harness ([repo](https://github.com/meet0x/VendOps-Agentic-Harness)):** Python execution harness paired with \`vendops-ui\` (TypeScript) for isolated tool boundaries, timeout budgets, and inspectable agent traces.`
     );
   }
   if (/\b(kalpataru|agri)\b/.test(q)) {
     matchedSpecifics.push(
-      `- **Kalpataru ([repo](https://github.com/Meet6338-X/kalpataru)):** DIPEX 2025 National Finalist agricultural AI combining MobileNetV2 disease classification with an LSTM/XGBoost/Prophet/Random Forest ensemble.`
+      `- **Kalpataru ([repo](https://github.com/meet0x/kalpataru)):** DIPEX 2025 National Finalist agricultural AI combining MobileNetV2 disease classification with an LSTM/XGBoost/Prophet/Random Forest ensemble.`
     );
   }
   if (/\baccu[- ]?paid\b/.test(q)) {
     matchedSpecifics.push(
-      `- **Accu-Paid ([repo](https://github.com/Meet6338-X/Accu-Paid)):** Hinglish-first payroll and vendor-reconciliation agent enforcing cited invoice provenance and mandatory human sign-off before payout.`
+      `- **Accu-Paid ([repo](https://github.com/meet0x/Accu-Paid)):** Hinglish-first payroll and vendor-reconciliation agent enforcing cited invoice provenance and mandatory human sign-off before payout.`
     );
   }
   if (/\b(omniroute|open.?source|pr #?11598|pr #?11609)\b/.test(q)) {
@@ -148,7 +148,7 @@ export function buildLocalPitchReply(
   }
   if (/\b(shinde|roadline|parcel|delivery|logistics)\b/.test(q)) {
     matchedSpecifics.push(
-      `- **Shinde Roadlines (Aug 2024 – Apr 2025):** Full-Stack & ML Developer on the Integrated Parcel Management System—built Flutter/Firebase live telemetry + Python route optimization cutting simulated transit delays by **40%** (State Level **1st Prize / 450+ entries**).`
+      `- **Shinde Roadlines (Aug 2024 – Apr 2025):** Full-Stack & ML Developer on the Integrated Parcel Management System—built mobile apps with live tracking and route optimization cutting simulated transit delays by **40%** (State Level **1st Prize / 450+ entries**).`
     );
   }
   if (/\b(techgigs|flutter|dart|firebase)\b/.test(q)) {
@@ -158,7 +158,7 @@ export function buildLocalPitchReply(
   }
   if (/\b(vijayratna|ops|operation|business|consult|strategy|finance|risk|sales|marketing|customer|ecommerce)\b/.test(q)) {
     matchedSpecifics.push(
-      `- **Vijayratna Enterprises (Apr 2023 – Mar 2024):** Technical Operations & AI Automation Developer—built SOP automation pipelines and structured operational workflows spanning consulting, strategy, finance, risk, sales, marketing, e-commerce, and customer success.`
+      `- **Vijayratna Enterprises (Apr 2023 – Mar 2024):** Technical Operations & AI Automation Developer—automated invoicing, sales and risk tasks with SOP-based workflows.`
     );
   }
 
@@ -171,7 +171,7 @@ export function buildLocalPitchReply(
     sections.push(
       [
         `**Education:**`,
-        `- **VIT Pune (2025–Present):** B.Tech in Information Technology — **9.29 / 10.0 CGPA** (Hackspiration Hackathon 2nd Place).`,
+        `- **VIT Pune (2025–Present):** B.Tech in Information Technology${/\b(cgpa|gpa|grade|marks)\b/.test(q) ? " — **9.29 / 10.0 CGPA**" : ""} (Hackspiration Hackathon 2nd Place).`,
         `- **AISSMS Polytechnic, Pune (2022–2025):** Diploma in Computer Engineering — **94.12%** (Distinction).`,
       ].join("\n")
     );
@@ -223,7 +223,7 @@ export function buildLocalPitchReply(
 
     if (matchedTracks.length === 0) {
       matchedTracks.push(
-        `- **Execution Velocity:** **9.29 CGPA** at VIT Pune (94.12% Diploma) alongside 3 real roles (**Shinde Roadlines**, **TechGigs LLP**, **Vijayratna Enterprises**).`,
+        `- **Experience:** B.Tech IT at VIT Pune alongside 3 real roles (**Shinde Roadlines**, **TechGigs LLP**, **Vijayratna Enterprises**).`,
         `- **Verified Impact:** **-35%** REST latency, **-22%** DB overhead, **-25%** analytics render delay, **-40%** logistics transit delay, **2 merged PRs** in OmniRoute.`,
         `- **Competitive Proof:** **1st Prize / 450+ entries** (State Level), **2nd Place** at VIT Hackspiration, and **DIPEX 2025 National Finalist**.`
       );
@@ -258,12 +258,12 @@ export function buildLocalPitchReply(
       ``,
       `- **Systems:** FinVerify, DRISHYA, MeetKit AI, Kalpataru, Accu-Paid, or **OmniRoute** (2 merged PRs)`,
       `- **Experience:** Shinde Roadlines, TechGigs LLP, or Vijayratna Enterprises`,
-      `- **Credentials:** VIT Pune (9.29 CGPA), awards, certifications, or [resume](${portfolio.resumeUrl})`,
+      `- **Credentials:** VIT Pune, awards, certifications, or [resume](${portfolio.resumeUrl})`,
     ].join("\n");
   }
 
   return [
-    `**Meet Shah** is a B.Tech IT engineer at VIT Pune (**9.29 CGPA**) combining **AI/LLM systems, full-stack engineering, and technical business operations**:`,
+    `**Meet Shah** is a B.Tech IT engineer at VIT Pune combining **AI/LLM systems, full-stack engineering, and technical business operations**:`,
     ``,
     `- **Experience:** Shinde Roadlines (Full-Stack & ML), TechGigs LLP (Flutter/Firebase), and Vijayratna Enterprises (Tech Ops & AI Automation).`,
     `- **Impact:** **-35%** REST latency, **-22%** DB overhead, **-25%** analytics render latency, **-40%** simulated transit delays, and **2 merged PRs** in OmniRoute.`,

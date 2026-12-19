@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 
 const siteUrl = normalizeSiteUrl(
-  process.env.NEXT_PUBLIC_SITE_URL || "https://meet.is-a.dev"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://meet0x.com"
 );
 const indexNowKey = "d72f9a58-f139-450e-b758-16ba711efc62";
 const indexNowEndpoint = "https://api.indexnow.org/indexnow";
@@ -24,7 +24,6 @@ async function main() {
           `${siteUrl}/authors/meet-shah`,
           `${siteUrl}/contact`,
           `${siteUrl}/graph`,
-          `${siteUrl}/tools/capacity-calculator`,
           `${siteUrl}/rss.xml`,
           `${siteUrl}/llms.txt`,
           `${siteUrl}/llms-full.txt`,

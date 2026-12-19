@@ -133,7 +133,7 @@ export function ActivityHeatmap({ days }: ActivityHeatmapProps) {
             <div
               className="flex flex-col gap-[3px]"
               role="grid"
-              aria-label="52-week GitHub contribution heatmap for Meet6338-X"
+              aria-label="52-week GitHub contribution heatmap for meet0x"
               onMouseLeave={() => setActiveDay(null)}
             >
               {Array.from({ length: 7 }, (_, rowIdx) => (

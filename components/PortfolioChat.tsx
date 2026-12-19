@@ -20,7 +20,7 @@ const QUICK_PROMPTS = [
   "Why hire Meet for an AI / SWE role?",
   "Pitch Meet for Technical Ops & Consulting",
   "Walk through FinVerify, DRISHYA & Shinde Roadlines",
-  "Share resume, CGPA & availability",
+  "Share resume and availability",
 ];
 
 function renderInlineFormatted(text: string) {

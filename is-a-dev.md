@@ -1,4 +1,6 @@
-# meet.is-a.dev Execution Plan
+# meet.is-a.dev Execution Plan (historical)
+
+> **Update 2026-12-19:** the site moved to `https://meet0x.com`. `meet.is-a.dev` stays attached to the same Vercel project and permanently redirects (308) to `meet0x.com`. This file is the original setup record.
 
 **Goal:** claim `meet.is-a.dev` through the official `is-a-dev/register` workflow, point it at the Vercel portfolio, then verify the production domain before sending IndexNow.
 

@@ -8,7 +8,7 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   const statusLine = `${portfolio.status} · ${portfolio.locations}`;
-  const subtitleLine = `${portfolio.roleLine} · VIT Pune (9.29 CGPA). Building LLM verification, multi-agent harnesses, REST APIs, and Flutter systems.`;
+  const subtitleLine = `${portfolio.roleLine}. VIT Pune. I build LLM verification, multi-agent systems and mobile apps of every kind.`;
   const statsLine = `${contributions.totalContributions} contributions · ${contributions.activeDays} active days · ${contributions.longestStreak}d streak`;
 
   return new ImageResponse(

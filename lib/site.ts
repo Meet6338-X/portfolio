@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = "https://meet.is-a.dev";
+const DEFAULT_SITE_URL = "https://meet0x.com";
 
 export const INDEXNOW_KEY = "d72f9a58-f139-450e-b758-16ba711efc62";
 export const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";

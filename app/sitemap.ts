@@ -59,13 +59,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/tools/capacity-calculator`,
-      lastModified: siteUpdated,
-      changeFrequency: "monthly",
-      priority: 0.85,
-      images: [ogImg],
-    },
-    {
       url: `${baseUrl}/rss.xml`,
       lastModified: siteUpdated,
       changeFrequency: "weekly",

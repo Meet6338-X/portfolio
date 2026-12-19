@@ -40,7 +40,7 @@ export function renderPortfolioMarkdown(): string {
 
   for (const job of portfolio.work) {
     lines.push(
-      `### ${job.company} — ${job.role} (${job.period} · ${job.employmentType} · ${job.location})`
+      `### ${job.company} — ${job.role} (${[job.period, job.employmentType, job.location].filter(Boolean).join(" · ")})`
     );
     lines.push("");
     lines.push(job.summary);
@@ -107,7 +107,7 @@ export function renderPortfolioMarkdown(): string {
   lines.push("");
   for (const edu of portfolio.education) {
     lines.push(
-      `- **${edu.institution}** — ${edu.degree} (${edu.period}) · ${edu.score}. ${edu.note}`
+      `- **${edu.institution}** — ${edu.degree} (${edu.period})${edu.score ? ` · ${edu.score}` : ""}. ${edu.note}`
     );
   }
   lines.push("");
@@ -122,7 +122,7 @@ export function renderPortfolioMarkdown(): string {
   }
   lines.push("");
   lines.push("---");
-  lines.push(`_${portfolio.colophon.motto}_`);
+  if (portfolio.colophon.motto) lines.push(`_${portfolio.colophon.motto}_`);
 
   return lines.join("\n");
 }

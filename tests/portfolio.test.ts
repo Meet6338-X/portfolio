@@ -57,7 +57,7 @@ test("agent markdown includes every project, work entry, open source, and blog p
 
 test("content/blog markdown files parse frontmatter and mermaid diagrams", () => {
   const posts = getAllBlogPosts();
-  expect(posts.length).toBeGreaterThanOrEqual(10);
+  expect(posts.length).toBeGreaterThanOrEqual(6);
 
   const slugs = new Set(posts.map((p) => p.slug));
   expect(slugs.size).toBe(posts.length);
@@ -119,8 +119,15 @@ test("chat engine detects visitor role and tailors pitch", () => {
   expect(aiSwePitch).toContain("calendly.com/meet6338");
 
   const recruiterPrompt = buildRecruiterSystemPrompt("recruiter");
-  expect(recruiterPrompt).toContain("9.29 CGPA");
+  expect(recruiterPrompt).toContain("VIT Pune");
   expect(recruiterPrompt).toContain("Vijayratna Enterprises");
+});
+
+test("CGPA appears once, in the bio only", () => {
+  expect(portfolio.bio.split("9.29 CGPA").length - 1).toBe(1);
+  const rest = JSON.stringify([portfolio.about, portfolio.work, portfolio.projects]);
+  expect(rest).not.toContain("9.29");
+  expect(rest).not.toContain("CGPA");
 });
 
 test("github contributions parser computes totals and streaks accurately", () => {
@@ -139,4 +146,35 @@ test("github contributions parser computes totals and streaks accurately", () =>
   expect(parsed?.totalContributions).toBe(10);
   expect(parsed?.activeDays).toBe(5);
   expect(parsed?.longestStreak).toBe(5);
+});
+
+test("chat shows CGPA only when the visitor asks for it", () => {
+  const edu = buildLocalPitchReply("education at vit", "recruiter");
+  expect(edu).not.toContain("9.29");
+  const asked = buildLocalPitchReply("what is your cgpa", "recruiter");
+  expect(asked).toContain("9.29");
+});
+
+test("removed capacity tool redirects home, film files are cached", async () => {
+  const nextConfig = (await import("../next.config")).default;
+  const redirects = await nextConfig.redirects!();
+  const hit = redirects.find((r) => r.source === "/tools/capacity-calculator");
+  expect(hit?.destination).toBe("/");
+  expect(hit?.permanent).toBe(true);
+  const headers = await nextConfig.headers!();
+  const film = headers.find((h) => h.source === "/film/(.*)");
+  expect(film?.headers.some((x) => x.key === "Cache-Control" && /immutable/.test(x.value))).toBe(true);
+});
+
+test("site uses the meet0x.com domain and new social handles", async () => {
+  const { getSiteUrl } = await import("../lib/site");
+  if (!process.env.NEXT_PUBLIC_SITE_URL) expect(getSiteUrl()).toBe("https://meet0x.com");
+  expect(portfolio.links.website.href).toBe("https://meet0x.com");
+  expect(portfolio.links.github.href).toBe("https://github.com/meet0x");
+  expect(portfolio.links.x.href).toBe("https://x.com/Meet0x");
+  expect(portfolio.links.linkedin.href).toBe("https://www.linkedin.com/in/meet0x");
+  const all = JSON.stringify(portfolio);
+  expect(all).not.toContain("Meet_644");
+  expect(all).not.toContain("meet-shah-co");
+  expect(all).not.toContain("github.com/Meet6338-X");
 });

@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/tools/capacity-calculator",
+        destination: "/",
+        permanent: true,
+      },
+      {
         source: "/notes",
         destination: "/blog",
         permanent: true,
@@ -45,6 +50,15 @@ const nextConfig: NextConfig = {
           ...(isPreview
             ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
             : []),
+        ],
+      },
+      {
+        source: "/film/(.*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
         ],
       },
       {

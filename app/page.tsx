@@ -13,7 +13,7 @@ import {
 } from "@/components/EditorialIcons";
 import { FactoryLine } from "@/components/FactoryLine";
 import { CursorCrosshair } from "@/components/CursorCrosshair";
-import { TrackingCard } from "@/components/TrackingCard";
+import { FilmSection } from "@/components/FilmSection";
 import { TrackingRail } from "@/components/TrackingRail";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { HeroDrawer } from "@/components/HeroDrawer";
@@ -183,13 +183,6 @@ export default async function HomePage() {
                       </li>
                     ))}
                   </ul>
-
-                  <div
-                    className="font-mono-meta mt-3 text-[12px]"
-                    style={{ color: "var(--text-muted)" }}
-                  >
-                    {proj.stack.join(" · ")}
-                  </div>
                 </div>
               </article>
   );
@@ -314,7 +307,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <TrackingCard />
+        <FilmSection />
 
         {/* 3. About */}
         <section aria-label="About" className="pb-16 sm:pb-20">
@@ -439,7 +432,7 @@ export default async function HomePage() {
                     className="font-mono-meta mt-1 text-[12px]"
                     style={{ color: "var(--text-muted)" }}
                   >
-                    {job.role} · {job.employmentType} · {job.location}
+                    {[job.role, job.employmentType, job.location].filter(Boolean).join(" · ")}
                   </div>
 
                   <p
@@ -468,13 +461,6 @@ export default async function HomePage() {
                       </li>
                     ))}
                   </ul>
-
-                  <div
-                    className="font-mono-meta mt-3 text-[12px]"
-                    style={{ color: "var(--text-muted)" }}
-                  >
-                    {job.stack.join(" · ")}
-                  </div>
                 </div>
               </article>
             ))}
@@ -513,7 +499,8 @@ export default async function HomePage() {
                   <span style={{ color: "var(--text-primary)", fontWeight: 500 }}>
                     {edu.institution}
                   </span>{" "}
-                  — {edu.degree} · {edu.score}
+                  — {edu.degree}
+                  {edu.score ? ` · ${edu.score}` : ""}
                 </div>
               </div>
             ))}
@@ -665,13 +652,6 @@ export default async function HomePage() {
                       </li>
                     ))}
                   </ul>
-
-                  <div
-                    className="font-mono-meta mt-3 text-[12px]"
-                    style={{ color: "var(--text-muted)" }}
-                  >
-                    {contrib.stack.join(" · ")}
-                  </div>
                 </div>
               </article>
             ))}
@@ -691,8 +671,6 @@ export default async function HomePage() {
               className="font-mono-meta flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px]"
               style={{ color: "var(--text-muted)" }}
             >
-              <span>{portfolio.colophon.motto}</span>
-              <span aria-hidden="true">·</span>
               <Link href="/about" className="muted-link">
                 about
               </Link>
@@ -703,10 +681,6 @@ export default async function HomePage() {
               <span aria-hidden="true">·</span>
               <Link href="/contact" className="muted-link">
                 contact
-              </Link>
-              <span aria-hidden="true">·</span>
-              <Link href="/tools/capacity-calculator" className="muted-link">
-                calculator
               </Link>
               <span aria-hidden="true">·</span>
               <a

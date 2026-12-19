@@ -32,34 +32,34 @@ const clusters = [
   {
     domain: "LLM & Verification",
     nodes: [
-      { label: "FinVerify", detail: "Symbolic EDGAR verification + Ed25519", href: "https://github.com/Meet6338-X/finverify" },
+      { label: "FinVerify", detail: "Symbolic EDGAR verification + Ed25519", href: "https://github.com/meet0x/finverify" },
       { label: "OmniRoute (OSS)", detail: "2 merged PRs (#11598, #11609) + diagnostics", href: "https://github.com/cheaper-inference/OmniRoute/pull/11598" },
-      { label: "MeetKit AI", detail: "50+ agent skill & REST orchestration", href: "https://github.com/Meet6338-X/MeetKitAI" },
-      { label: "VendOps Harness", detail: "Python execution harness + vendops-ui", href: "https://github.com/Meet6338-X/VendOps-Agentic-Harness" },
+      { label: "MeetKit AI", detail: "50+ agent skill & REST orchestration", href: "https://github.com/meet0x/MeetKitAI" },
+      { label: "VendOps Harness", detail: "Python execution harness + vendops-ui", href: "https://github.com/meet0x/VendOps-Agentic-Harness" },
     ],
   },
   {
     domain: "Data & ML Systems",
     nodes: [
-      { label: "DRISHYA", detail: "Vectorized Pandas + Scikit-Learn", href: "https://github.com/Meet6338-X/A-DRISHYA" },
-      { label: "Kalpataru", detail: "MobileNetV2 + LSTM/XGBoost agri AI", href: "https://github.com/Meet6338-X/kalpataru" },
+      { label: "DRISHYA", detail: "Vectorized Pandas + Scikit-Learn", href: "https://github.com/meet0x/A-DRISHYA" },
+      { label: "Kalpataru", detail: "MobileNetV2 + LSTM/XGBoost agri AI", href: "https://github.com/meet0x/kalpataru" },
     ],
   },
   {
     domain: "Mobile & Logistics",
     nodes: [
-      { label: "Shinde Roadlines", detail: "Full Stack & ML · Parcel Mgmt System", href: "https://github.com/Meet6338-X/App-Roadline" },
-      { label: "Parcel Mgmt", detail: "1st Prize / 450+ · Flutter + Python", href: "https://github.com/Meet6338-X/delivery_app" },
-      { label: "TechGigs LLP", detail: "Flutter Intern · Firebase (-35% latency)", href: "" },
+      { label: "Shinde Roadlines", detail: "Full Stack & ML · Parcel Mgmt System", href: "https://github.com/meet0x/App-Roadline" },
+      { label: "Parcel Mgmt", detail: "1st Prize / 450+ · mobile + routing", href: "https://github.com/meet0x/delivery_app" },
+      { label: "TechGigs LLP", detail: "Mobile Intern (-35% latency)", href: "" },
     ],
   },
   {
     domain: "Tech Ops & Strategy",
     nodes: [
-      { label: "Zoolibots", detail: "ITC Ledger (GST reconciliation) on 66 skills, 22 actions, MCP + Hono + Postgres", href: "https://github.com/Meet6338-X/Zoolibots" },
+      { label: "Zoolibots", detail: "ITC Ledger (GST reconciliation, planned) on 66 skills, 22 actions, MCP + Hono + Postgres", href: "https://github.com/meet0x/Zoolibots" },
       { label: "Vijayratna Ent.", detail: "Tech Ops & AI Automation (1 yr)", href: "" },
       { label: "Consulting & Ops", detail: "Strategy, Product, Finance, Risk, Sales", href: "" },
-      { label: "VIT Pune / AISSMS", detail: "B.Tech IT (9.29) · Diploma CS (94.12%)", href: "" },
+      { label: "VIT Pune / AISSMS", detail: "B.Tech IT · Diploma CS (94.12%)", href: "" },
     ],
   },
 ];
@@ -133,7 +133,7 @@ export default function KnowledgeGraphPage() {
               fontSize="12"
               fontFamily="var(--font-mono), monospace"
             >
-              MEET SHAH (VIT 9.29)
+              MEET SHAH (VIT Pune)
             </text>
 
             <path

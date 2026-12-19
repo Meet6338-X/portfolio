@@ -122,12 +122,7 @@ export default function BlogIndexPage() {
               {portfolio.name}
             </Link>
             . Each entry is served raw via{" "}
-            <span className="font-mono-meta text-[12.5px]">.md</span>. Sizing a
-            design yourself? Try the{" "}
-            <Link href="/tools/capacity-calculator" className="editorial-link">
-              System Design Capacity Calculator
-            </Link>
-            .
+            <span className="font-mono-meta text-[12.5px]">.md</span>.
           </p>
         </div>
 

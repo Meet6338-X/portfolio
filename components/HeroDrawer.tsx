@@ -130,7 +130,7 @@ export function HeroDrawer() {
                     {edu.institution}
                   </span>{" "}
                   <span className="font-mono-meta text-[12px]" style={{ color: "var(--text-muted)" }}>
-                    — {edu.degree} · {edu.score}
+                    — {edu.degree}{edu.score ? ` · ${edu.score}` : ""}
                   </span>
                 </div>
               </div>

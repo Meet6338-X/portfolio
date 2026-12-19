@@ -1,7 +1,7 @@
 import contributionsFallback from "@/data/contributions.json";
 import type { ContributionDay, ContributionsSummary } from "@/data/portfolio";
 
-const GITHUB_USERNAME = "Meet6338-X";
+const GITHUB_USERNAME = "meet0x";
 
 export function parseGitHubContributionsHtml(
   html: string

@@ -8,7 +8,7 @@ import { getAbsoluteUrl, getSiteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About & Credentials",
   description:
-    "Background, engineering philosophy, VIT Pune B.Tech IT (9.29 CGPA), work history, and 9 industry certifications of AI & full-stack engineer Meet Shah.",
+    "Background, way of working, education at VIT Pune and 9 certifications of AI and full-stack engineer Meet Shah.",
   alternates: {
     canonical: getAbsoluteUrl("/about"),
   },
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: "profile",
     title: `About · ${portfolio.name}`,
     description:
-      "Engineering background, education (VIT Pune 9.29 CGPA), and certifications of Meet Shah.",
+      "Background, education at VIT Pune and certifications of Meet Shah.",
     url: getAbsoluteUrl("/about"),
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `About ${portfolio.name}` }],
   },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `About · ${portfolio.name}`,
     description:
-      "Engineering background, education (VIT Pune 9.29 CGPA), and certifications of Meet Shah.",
+      "Background, education at VIT Pune and certifications of Meet Shah.",
     images: ["/twitter-image"],
   },
 };
@@ -32,19 +32,19 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Who is Meet Shah as an AI Engineer?",
-    a: "Meet Shah is an AI Engineer and Full-Stack Software Engineer at VIT Pune (B.Tech IT, 9.29 CGPA) focused on deterministic LLM verification (FinVerify), multi-agent orchestration (MeetKit AI, VendOps), MCP AI workflows (Zoolibots), and open-source AI gateway routing (OmniRoute).",
+    a: "Meet Shah is an AI Engineer and Full-Stack Software Engineer. He studies B.Tech IT at VIT Pune. He builds LLM verification (FinVerify), multi-agent systems (MeetKit AI, VendOps), MCP workflows (Zoolibots) and open-source AI gateway fixes (OmniRoute).",
   },
   {
     q: "What roles is Meet Shah currently looking for?",
-    a: "Meet is open to summer internships and early-career engineering roles in AI/LLM systems, backend and full-stack software engineering, data intelligence, and technical operations—on-site or hybrid in Pune, or remote.",
+    a: "Meet is open to summer internships and early-career roles in AI, backend, full-stack, data and technical operations. Work can be on-site or hybrid in Pune, or remote.",
   },
   {
     q: "What has Meet shipped in production or open source?",
-    a: "He shipped Flutter and Firebase systems at TechGigs LLP (-35% REST latency, -22% DB overhead), ML logistics optimization at Shinde Roadlines (-40% simulated transit delay), business-operations AI tooling at Vijayratna Enterprises and Zoolibots, and 2 merged PRs (#11598, #11609) in OmniRoute.",
+    a: "At TechGigs LLP he built mobile apps and backends (-35% client response time, -22% database load). At Shinde Roadlines he cut simulated transit delay by 40%. At Vijayratna Enterprises he automated business tasks. He has 2 merged PRs (#11598, #11609) in OmniRoute.",
   },
   {
     q: "How can recruiters or teams schedule an intro call?",
-    a: "You can book a 15-minute intro call directly via his Calendly link, download his resume from Google Drive, or email shahmeet644@gmail.com.",
+    a: "Book a 15-minute call with his Calendly link. Download his resume from Google Drive. Or email shahmeet644@gmail.com.",
   },
 ];
 
